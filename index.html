@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRVL Developers</title>
+<meta name="description" content="Developer documentation for the TRVL eSIM API: API reference and use-case guides.">
+<style>
+:root{
+  --red:#0D8A84; --red-d:#096B66; --ink:#12203A; --ink-2:#475569; --ink-3:#6B7685; --warn:#D9480F;
+  --bg:#fff; --soft:#F4F4F4; --soft-2:#FAFAFA; --line:#E5E5E5; --line-2:#D6D6D6;
+  --code:#16181A; --code-2:#202326; --code-line:#2E3236; --code-ink:#E8E8E8;
+  --get:#007C92; --post:#2B5BD7; --patch:#B26A00; --put:#7A3EB1; --del:#C40000;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --hdr:64px; --sub:48px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 24px)}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--ink);word-break:break-word}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;height:var(--hdr);display:flex;align-items:center;padding:0 28px;gap:28px;border-bottom:1px solid #000}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.mark span{width:12px;height:12px;border-radius:50% 50% 50% 0;background:#fff;transform:rotate(-45deg) translate(1px,-1px)}
+.brand b{font-weight:800;letter-spacing:.06em;font-size:15px}
+.brand .wm{font-size:24px;letter-spacing:.08em;line-height:1}
+.brand .wm span{color:var(--red)}
+.brand i{font-style:normal;font-weight:300;opacity:.75;font-size:15px;border-left:1px solid #3A4C6E;padding-left:12px}
+.nav{display:flex;gap:4px;flex:1}
+.nav a{color:#d9d9d9;font-size:15px;padding:8px 14px;border-radius:2px;position:relative}
+.nav a:hover{color:#fff;text-decoration:none}
+.nav a.on{color:#fff}
+.nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-12px;height:3px;background:var(--red)}
+.search-btn{display:flex;align-items:center;gap:10px;background:#1C2B47;border:1px solid #2E4063;color:#bfbfbf;border-radius:4px;height:38px;padding:0 12px;min-width:230px;cursor:pointer;font-size:14px}
+.search-btn:hover{border-color:#6a6e72;color:#fff}
+.search-btn kbd{margin-left:auto;font-family:var(--mono);font-size:11px;border:1px solid #5a5d60;border-radius:3px;padding:1px 5px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 22px;border-radius:2px;font-size:15px;font-weight:700;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-ghost{border-color:#fff;color:#fff;background:transparent}.btn-ghost:hover{background:#fff;color:var(--ink)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:#fff}.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{height:36px;padding:0 16px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#0B1526;color:#fff;overflow:hidden;padding:96px 56px 88px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 20%,rgba(20,184,166,.26),transparent 60%),radial-gradient(600px 400px at 10% 110%,rgba(255,255,255,.06),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.hero-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#5EEAD4;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(48px,7vw,96px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.hero h1 .r{color:var(--red)}
+.hero .lede{margin:32px 0 36px;max-width:540px;font-size:19px;font-weight:300;color:#d6d6d6;border-left:2px solid var(--red);padding-left:20px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.term{background:rgba(16,17,18,.85);border:1px solid #3a3d40;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;font-family:var(--mono);font-size:12.5px}
+.term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #2d3033;align-items:center}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#45494d}
+.term-bar i:first-child{background:var(--red)}
+.term-bar span{margin-left:10px;color:#8a8d90;font-size:11.5px}
+.term pre{margin:0;padding:18px 20px;color:#ddd;line-height:1.65;overflow:auto}
+
+/* ---------- home sections ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+.sec{padding:80px 0}
+.sec.soft{background:var(--soft)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.sec-h h2{font-size:40px;font-weight:300}
+.sec-h h2 b{font-weight:800}
+.sec-h p{margin:10px 0 0;color:var(--ink-2);max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2)}
+.stat{padding:30px 28px 6px 0}
+.stat b{display:block;font-size:56px;font-weight:800;line-height:1;color:var(--red)}
+.stat span{display:block;margin-top:10px;color:var(--ink-2);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px 26px 22px;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s;min-height:190px}
+.card:hover{text-decoration:none;border-top-color:var(--red);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.card .k{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);font-weight:700}
+.card h3{font-size:22px;font-weight:700;margin:10px 0 8px}
+.card p{margin:0;color:var(--ink-2);font-size:15px;flex:1}
+.card .more{margin-top:18px;font-weight:700;font-size:14px;color:var(--ink)}
+.card:hover .more{color:var(--red)}
+.card .more::after{content:" →"}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.steps-mini{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps-mini li{counter-increment:s;position:relative;padding:0 0 26px 58px}
+.steps-mini li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-4px;font-size:28px;font-weight:800;color:var(--red)}
+.steps-mini b{display:block;font-size:18px}
+.steps-mini span{color:var(--ink-2)}
+.band{background:var(--ink);color:#fff;padding:56px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.band h2{font-size:34px;font-weight:300}.band h2 b{font-weight:800}
+.band p{margin:8px 0 0;color:#cfcfcf}
+
+/* ---------- docs layout ---------- */
+.docs{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - var(--hdr))}
+.side{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow-y:auto;border-right:1px solid var(--line);background:var(--soft-2);padding:24px 0 60px}
+.side h5{margin:22px 24px 8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.side h5:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:8px;padding:6px 24px 6px 21px;color:var(--ink-2);font-size:14px;border-left:3px solid transparent;line-height:1.35}
+.side a:hover{color:var(--ink);background:#f0f0f0;text-decoration:none}
+.side a.on{color:var(--ink);font-weight:700;border-left-color:var(--red);background:#fff}
+.side a .m{flex:none}
+.side a.dep{opacity:.6}
+.main{min-width:0}
+.page{max-width:1400px;padding:44px 56px 96px}
+.crumbs{font-size:13px;color:var(--ink-3);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-3)}
+.page h1{font-size:36px;font-weight:800;letter-spacing:-.01em}
+.page .sub{font-size:19px;font-weight:300;color:var(--ink-2);margin:12px 0 0;max-width:760px}
+.prose{max-width:760px}
+.prose p{margin:0 0 16px}
+.prose h2{font-size:26px;font-weight:700;margin:44px 0 14px;padding-top:8px}
+.prose h3{font-size:19px;font-weight:700;margin:28px 0 10px}
+.prose ul{padding-left:20px;margin:0 0 16px}
+.prose li{margin-bottom:6px}
+
+/* method badges */
+.m{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:3px;color:#fff;min-width:46px;text-align:center}
+.m.GET{background:var(--get)}.m.POST{background:var(--post)}.m.PATCH{background:var(--patch)}.m.PUT{background:var(--put)}.m.DELETE{background:var(--del)}
+.side .m{font-size:9.5px;min-width:42px;padding:1px 4px}
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.tag.red{background:#e6f6f4;border-color:#a7e3dc;color:var(--red-d)}
+.tag.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag.dep{background:#fff6e5;border-color:#f3d48a;color:#7a5200}
+.tag.async{background:#eef3ff;border-color:#c9d8ff;color:#2B4FB0}
+.tag.sync{background:#eaf7f9;border-color:#bfe3ea;color:#00606f}
+
+/* endpoint page */
+.ep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:40px;align-items:start}
+.ep-head{margin-bottom:26px}
+.ep-head .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.urlbar{display:flex;align-items:center;gap:12px;margin:22px 0 4px;border:1px solid var(--line-2);border-radius:4px;padding:10px 12px;background:#fff;font-family:var(--mono);font-size:14px;overflow-x:auto}
+.urlbar .m{font-size:12px;padding:4px 8px}
+.urlbar .base{color:var(--ink-3)}
+.urlbar .p{word-break:break-all;line-height:1.5}
+.urlbar .p em{color:var(--red);font-style:normal}
+.urlbar .cp{margin-left:auto}
+.blk{margin-top:36px}
+.blk>h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.params{width:100%;border-collapse:collapse}
+.params td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.params td:first-child{width:38%;padding-right:18px}
+.params .n{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-word}
+.params .t{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:6px}
+.params .r{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;color:var(--ink-3)}
+.params .r.required{color:var(--red)}
+.params .r.conditional{color:var(--patch)}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.state{font-size:12.5px;padding:4px 10px;border:1px solid var(--line-2);border-radius:20px;color:var(--ink-3);background:#fff}
+.state.ok{border-color:var(--ink);color:#fff;background:var(--ink)}
+.rules{list-style:none;padding:0;margin:12px 0 0}
+.rules li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line);font-size:15px}
+.rules li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.codes a{font-family:var(--mono);font-size:12.5px;padding:3px 8px;border:1px solid var(--line-2);border-radius:3px;color:var(--ink)}
+.codes a:hover{border-color:var(--red);color:var(--red);text-decoration:none}
+.related{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.related a{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--red);color:var(--ink);font-weight:700;font-size:15px}
+.related a:hover{background:var(--soft);text-decoration:none}
+.related a span{font-weight:400;color:var(--ink-3);font-size:13px}
+
+/* code panel */
+.codecol{position:sticky;top:calc(var(--hdr) + 20px);display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - var(--hdr) - 40px);overflow-y:auto;padding-bottom:4px}
+.cbox{background:var(--code);border-radius:8px;overflow:hidden;border:1px solid #000;flex:none}
+.cbox-h{display:flex;align-items:center;gap:10px;background:var(--code-2);padding:0 8px 0 16px;height:42px;border-bottom:1px solid var(--code-line)}
+.cbox-h .ttl{color:#bdbdbd;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbox-h .ttl .st{color:#7ee2a8;margin-right:6px;font-family:var(--mono)}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs button{background:none;border:0;color:#8f9295;font-size:12px;padding:6px 9px;border-radius:4px;cursor:pointer}
+.tabs button.on{color:#fff;background:#34383c}
+.cp{background:none;border:1px solid #3d4145;color:#a8abae;font-size:11.5px;border-radius:4px;padding:4px 9px;cursor:pointer;flex:none}
+.cp:hover{color:#fff;border-color:#6a6e72}
+.urlbar .cp{border-color:var(--line-2);color:var(--ink-3)}
+.urlbar .cp:hover{color:var(--ink);border-color:var(--ink)}
+.cbox pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--code-ink);overflow:auto;max-height:340px}
+.cbox .note{padding:10px 18px 14px;color:#9a9da0;font-size:12.5px;border-top:1px solid var(--code-line)}
+.cbox .note code{background:#2a2d31;border-color:#3a3e42;color:#ddd}
+.j-k{color:#9cc3ff}.j-s{color:#ffb38a}.j-n{color:#b5e3a1}.j-b{color:#ff8fa3}.j-p{color:#8f9295}
+.c-cmd{color:#5EEAD4}.c-flag{color:#9cc3ff}.c-str{color:#ffb38a}.c-com{color:#6f7376}
+
+/* callouts */
+.callout{display:flex;gap:14px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--ink);background:#fff;margin:14px 0;font-size:15px}
+.callout .ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--ink)}
+.callout.must{border-left-color:var(--warn);background:#fff7f1}.callout.must .ic{background:var(--warn)}
+.callout.tip{border-left-color:#2B5BD7;background:#f2f6ff}.callout.tip .ic{background:#2B5BD7}
+.callout b.lbl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.callout p{margin:0}
+
+/* guides */
+.g-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.g-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start}
+.toc{position:sticky;top:calc(var(--hdr) + 32px);font-size:14px;border-left:1px solid var(--line);padding-left:18px}
+.toc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.toc a{display:block;color:var(--ink-2);padding:4px 0}
+.toc .apis a{display:flex;gap:8px;align-items:center;font-size:13px}
+.vtabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:26px 0 0;flex-wrap:wrap}
+.vtabs button{background:none;border:0;padding:12px 18px;font-size:15px;font-weight:700;color:var(--ink-3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.vtabs button.on{color:var(--ink);border-bottom-color:var(--red)}
+.vtabs button small{font-weight:400;color:var(--ink-3);margin-left:6px}
+.flow{list-style:none;margin:26px 0 0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line-2)}
+.flow>li{position:relative;padding-left:62px;margin-bottom:18px}
+.flow .num{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;border:4px solid #fff;box-shadow:0 0 0 1px var(--line-2)}
+.flow>li:first-child .num{background:var(--red)}
+.fcard{border:1px solid var(--line);background:#fff;padding:16px 20px}
+.fcard h4{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fcard h4 .tag{font-size:10.5px}
+.fcard .api{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 10px;border:1px solid var(--line-2);border-radius:3px;font-size:14px;color:var(--ink);font-weight:700}
+.fcard .api:hover{border-color:var(--red);text-decoration:none}
+.fcard .api code{background:none;border:0;padding:0;color:var(--ink-3);font-weight:400}
+.fcard .rows{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;margin-top:12px;font-size:14.5px}
+.fcard .rows dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);padding-top:3px}
+.fcard .rows dd{margin:0;color:var(--ink-2)}
+.fcard .res{margin-top:12px;display:inline-block;font-size:13px;padding:5px 10px;background:var(--soft);border-left:3px solid var(--red)}
+.tbl{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14.5px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);padding:10px 12px 10px 0}
+.tbl td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+.tbl tr:hover td{background:var(--soft-2)}
+.tbl td.mono{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.example{background:var(--ink);color:#fff;padding:22px 26px;margin:24px 0}
+.example b.t{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5EEAD4;margin-bottom:8px}
+.example p{margin:4px 0;color:#e0e0e0}
+.example p b{color:#fff}
+.prereq{background:var(--soft);padding:18px 22px;margin:20px 0}
+.prereq b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.prereq ul{margin:0;padding-left:18px}
+
+/* lifecycle diagram */
+.lc{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:20px 0 8px}
+.lc .s{padding:12px 18px;border:2px solid var(--ink);font-weight:700;background:#fff;font-size:15px;text-align:center;min-width:110px}
+.lc .s small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3)}
+.lc .s.hot{background:var(--red);border-color:var(--red);color:#fff}.lc .s.hot small{color:#d5f5f1}
+.lc .s.end{background:var(--ink);color:#fff}.lc .s.end small{color:#bbb}
+.lc .a{width:34px;height:2px;background:var(--ink);position:relative;margin:0 2px}
+.lc .a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+
+/* search */
+.sx{position:fixed;inset:0;background:rgba(20,22,24,.6);z-index:100;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(2px)}
+.sx.on{display:flex}
+.sx-box{width:min(680px,92vw);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.sx-box input{width:100%;border:0;border-bottom:1px solid var(--line);padding:20px 22px;font-size:18px;font-family:inherit;outline:none}
+.sx-res{max-height:56vh;overflow:auto;padding:8px 0}
+.sx-res a{display:flex;align-items:center;gap:12px;padding:10px 22px;color:var(--ink);font-size:15px}
+.sx-res a small{margin-left:auto;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.sx-res a.sel,.sx-res a:hover{background:var(--soft);text-decoration:none}
+.sx-res .empty{padding:22px;color:var(--ink-3)}
+.sx-res .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:10px 22px 4px}
+
+/* footer */
+.ftr{background:var(--ink);color:#bdbdbd;padding:48px 0 28px;font-size:14px}
+.ftr .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ftr h6{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.ftr a{display:block;color:#bdbdbd;padding:3px 0}
+.ftr a:hover{color:#fff}
+.ftr .legal{grid-column:1/-1;border-top:1px solid #26375A;padding-top:20px;margin-top:12px;display:flex;justify-content:space-between;gap:20px;font-size:12.5px;color:#8a8d90;flex-wrap:wrap}
+.toast{visibility:hidden;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;font-size:14px;transition:transform .2s;z-index:120}
+.toast.on{visibility:visible;transform:translateX(-50%) translateY(0)}
+
+/* responsive */
+@media (max-width:1280px){.ep{grid-template-columns:1fr}.codecol{position:static;max-height:none}.g-grid{grid-template-columns:1fr}.toc{display:none}}
+@media (max-width:1020px){
+  .nav,.search-btn span{display:none}.search-btn{min-width:0}.menu-btn{display:block}
+  .hero{padding:64px 24px}.hero-in{grid-template-columns:1fr}.wrap{padding:0 24px}
+  .cards,.cards.four{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}
+  .docs{grid-template-columns:1fr}.side{position:fixed;left:0;top:var(--hdr);width:290px;z-index:40;transform:translateX(-100%);transition:transform .2s}
+  body.side-open .side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.2)}.page{padding:32px 24px 72px}.ftr .wrap{grid-template-columns:1fr 1fr}
+  .hdr{padding:0 16px;gap:14px}.brand i{display:none}.hdr .btn{display:none}
+}
+@media (max-width:620px){.cards,.cards.four,.stats{grid-template-columns:1fr}.sec-h{flex-direction:column;align-items:start}.params td:first-child{width:44%}}
+
+</style>
+</head>
+<body>
+<header class="hdr">
+  <button class="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="#/"><b class="wm">TRVL<span>.</span></b><i>Developers</i></a>
+  <nav class="nav">
+    <a href="#/guides" data-nav="guides">Guides</a>
+    <a href="#/reference-page/introduction" data-nav="reference">API reference</a>
+    <a href="#/reference-page/notifications" data-nav="notifications">Notifications</a>
+    <a href="#/reference-page/errors" data-nav="errors">Errors</a>
+  </nav>
+  <button class="search-btn" data-search aria-label="Search">⌕ <span>Search docs</span><kbd>⌘K</kbd></button>
+  <a class="btn btn-red btn-sm" href="#/reference-page/authentication">Get API access</a>
+</header>
+<div id="app"></div>
+<div class="sx" id="sx" role="dialog" aria-label="Search"><div class="sx-box"><input placeholder="Search endpoints, guides, error codes…" aria-label="Search"><div class="sx-res"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ------------------------------------------------------------------
+   API reference data — sourced from:
+   • API Reference Guide EN.1.46 (21 Jul 2026)
+   • Travel eSIM API Usage Guide & Specifications v2.0
+   Example values (ICCIDs, bundle IDs, ack IDs) are illustrative.
+------------------------------------------------------------------- */
+const BASE_URL = "https://api.ioteconnect.com/network";
+
+const EX = {
+  iccid: "8931440400012345678",
+  iccid2: "8931440400012345686",
+  msisdn: "3197012345678",
+  imsi: "204046390012345",
+  ack: "c7d5bb4a-d3f1-4f2e-8fe3-18b76a627a5c",
+  ref: "order-100245",
+  bundle: "EU_10GB_7D",
+  t1: "2026-11-27T09:14:02.118Z",
+  t2: "2026-11-27T09:14:05.402Z",
+};
+
+const ACK = (ref = true) => ({ acknowledgement: ref ? { id: EX.ack, customReference: EX.ref } : { id: EX.ack } });
+const SERVICES_REQ = { voice_mt: true, voice_mo: true, sms_mt: true, sms_mo: true, data: true };
+const SERVICES_RES = { data: true, "sms-mt": true, "sms-mo": false, "voice-mo": false, "voice-mt": false };
+const asyncBase = (type, extra = {}) => Object.assign({
+  idType: "iccids", idValue: EX.iccid, notificationType: type,
+  acknowledgementID: EX.ack, customReference: EX.ref,
+  requestTime: EX.t1, executionDate: EX.t2,
+}, extra);
+
+const P_ID = [
+  ["idType", "string", "required", "Thing identifier type. One of <code>msisdns</code>, <code>iccids</code>, <code>imsis</code>, <code>eids</code>."],
+  ["idValue", "string", "required", "The identifier value of the Thing, e.g. the ICCID."],
+];
+const H_ASYNC = [
+  ["Authorization", "required", "<code>Bearer {token}</code> — issued during account onboarding."],
+  ["ResponseURLs", "required", "Comma-separated HTTPS URL(s) that receive the asynchronous result for this request."],
+];
+const H_SYNC = [["Authorization", "required", "<code>Bearer {token}</code> — issued during account onboarding."]];
+const CUSTOM_REF = ["customReference", "string", "optional", "Your own reference. Echoed back in the acknowledgement and the async notification."];
+
+const GROUPS = [
+  { id: "lifecycle", name: "Lifecycle", desc: "Move a Thing through Assigned → Ready → Active → Suspended → Cooldown → Terminated." },
+  { id: "esim", name: "eSIM consumer profiles", desc: "Pull eSIM profiles from your pool, fetch activation codes and QR codes." },
+  { id: "bundles", name: "Bundles & top-ups", desc: "Prepaid bundle provisioning, product stacking, balances and history." },
+  { id: "wallet", name: "Shared wallet", desc: "Family plans: up to five subscriptions sharing one wallet." },
+  { id: "query", name: "Query", desc: "Read Thing state, products, your catalogue and the network list." },
+  { id: "config", name: "Services, APNs & roaming", desc: "Network services, access point names, roaming control profiles and aliases." },
+  { id: "messaging", name: "Messaging", desc: "Application-to-subscription SMS." },
+  { id: "notifications", name: "Notifications", desc: "Configure and receive push notifications (webhooks)." },
+  { id: "thresholds", name: "Thresholds (postpaid)", desc: "Usage warning and suspend thresholds for postpaid subscriptions." },
+];
+
+const ENDPOINTS = [
+  /* ============================ LIFECYCLE ============================ */
+  {
+    id: "activation-ready", group: "lifecycle", title: "Set Thing activation-ready", method: "PATCH",
+    path: "/things/{idType}/{idValue}/ready", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Pre-provision a Thing with a bundle so it is ready for activation on first use.",
+    desc: [
+      "Optional lifecycle transition that pre-provisions a Thing so it is ready for activation. For Travel eSIM this is step two of the recommended two-step provisioning flow: the bundle and roaming control are applied to an ICCID already pulled from your pool with <a href='#/reference/get-esim-profile'>Get eSIM consumer profile</a>.",
+      "Only <b>product bundles</b> are accepted — add-on bundles are rejected. The call is not allowed for eSIMs that were not released via Get eSIM consumer profile (error <code>4102</code>).",
+      "The optional <code>roaming control profile</code> replaces the product's default roaming control for this bundle, provided it is available to your account. For cash bundles any roaming control is ignored; cash is consumed according to the country pricing in your price book.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [
+      ["bundleID", "string", "conditional", "Required for prepaid SIMs, disallowed for postpaid SIMs."],
+      ["roaming control profile.id", "integer", "optional", "Overrides the product's default roaming control."],
+      ["roaming control profile.group", "string", "optional", "Defaults to <code>IOT</code> when only <code>id</code> is given."],
+      ["apns", "string[]", "optional", "Default <code>internet.apnconnect.com</code>; for eSIM <code>euicc.apnconnect.com</code>."],
+      ["services", "object", "optional", "Default <code>{\"data\": true}</code>."],
+      CUSTOM_REF,
+    ],
+    body: { bundleID: EX.bundle, "roaming control profile": { id: 12, group: "IOT" }, customReference: EX.ref, apns: ["euicc.apnconnect.com"], services: SERVICES_REQ },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing activation-ready", { services: SERVICES_RES, apns: ["euicc.apnconnect.com"], "roaming control profile": 12, "roaming control profile group": "IOT" }),
+    errors: "4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4011, 4016, 4017, 4018, 4020, 4021, 4023, 4026, 4030, 4077, 4079, 4087, 4095, 4097, 4102, 4103, 4104, 4105, 4947",
+    states: ["Assigned"],
+    guides: ["provision-esim", "general-cash"],
+  },
+  {
+    id: "activate", group: "lifecycle", title: "Activate Thing", method: "PATCH",
+    path: "/things/{idType}/{idValue}/activations", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Explicitly activate a Thing instead of waiting for first use.",
+    desc: [
+      "Activates a Thing. Not required if the Thing is activation-ready — it activates automatically on first network attach. Not supported for prepaid Things in <b>Assigned</b> state.",
+      "If the Thing is a member of a shared wallet, activating it automatically sets every activation-ready member of that wallet to Active. Each of those members receives its own <code>thing activated</code> notification with cause <code>shared wallet activation</code>.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [
+      ["roaming control profile.id", "integer", "conditional", "Required if the Thing is in Assigned state. Validated against the product's roaming control."],
+      ["roaming control profile.group", "string", "optional", "Disallowed for activation-ready Things. Default <code>IOT</code>."],
+      ["apns", "string[]", "optional", "Disallowed for activation-ready Things."],
+      ["services", "object", "optional", "Disallowed for activation-ready Things. Default <code>{\"data\": true}</code>."],
+      CUSTOM_REF,
+    ],
+    body: { customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing activated", { services: SERVICES_RES, apns: ["euicc.apnconnect.com"], "roaming control profile": 12, "roaming control profile group": "IOT", plannedActiveEndDate: "2027-02-25T09:14:05Z" }),
+    extraAsync: [{ title: "Shared wallet member notification", body: { idType: "iccids", idValue: EX.iccid2, notificationType: "thing activated", requestTime: EX.t1, executionDate: EX.t2, plannedActiveEndDate: "2027-02-25T09:14:05Z", cause: "shared wallet activation", acknowledgementID: EX.ack } }],
+    states: ["Activation-Ready"],
+    guides: ["scheduled-activation"],
+  },
+  {
+    id: "suspend", group: "lifecycle", title: "Suspend Thing", method: "PATCH",
+    path: "/things/{idType}/{idValue}/suspends", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Temporarily block mobile network use.",
+    desc: ["Suspends the mobile network use of the Thing. A suspended subscription cannot consume data services until it is resumed."],
+    headers: H_ASYNC, pathParams: P_ID, bodyFields: [CUSTOM_REF],
+    body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing suspended"),
+    states: ["Active"], guides: ["suspend-terminate"],
+  },
+  {
+    id: "resume", group: "lifecycle", title: "Resume Thing", method: "PATCH",
+    path: "/things/{idType}/{idValue}/resumes", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Restore network use of a suspended Thing.",
+    desc: ["Resumes the mobile network use of a suspended Thing."],
+    headers: H_ASYNC, pathParams: P_ID, bodyFields: [CUSTOM_REF],
+    body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing resumed"),
+    states: ["Suspended"], guides: ["suspend-terminate"],
+  },
+  {
+    id: "cooldown", group: "lifecycle", title: "Move Thing to cooldown", method: "PATCH",
+    path: "/things/{idType}/{idValue}/cooldown", isAsync: true, scope: ["Prepaid"],
+    summary: "Push a prepaid Thing into Cooldown — the mandatory step before termination.",
+    desc: [
+      "Transitions a prepaid Thing to <b>Cooldown</b> from any eligible lifecycle state. In Cooldown the subscription can no longer be used, provisioned or consume services.",
+      "<b>Shared wallet behaviour:</b> if the subscription belongs to a shared wallet it is first removed from the group, its balance is set to zero and no bundles are auto-awarded. The wallet and its other members are unaffected.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID, bodyFields: [CUSTOM_REF],
+    body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("Thing moved on cool down State"),
+    states: ["Activation-Ready", "Active", "Suspended"], guides: ["suspend-terminate"],
+  },
+  {
+    id: "terminate", group: "lifecycle", title: "Terminate Thing", method: "DELETE",
+    path: "/things/{idType}/{idValue}", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Permanently remove a Thing from the network. Irreversible.",
+    desc: [
+      "Terminates the Thing. Afterwards it cannot use the mobile network and all resources are removed. <b>A terminated Thing can never be activated again.</b>",
+      "For prepaid Things, move the Thing to <a href='#/reference/cooldown'>Cooldown</a> first.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["reason", "string", "optional", "Your reason for terminating the Thing."], CUSTOM_REF],
+    body: { reason: "Full refund – order 100245", customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing terminated"),
+    states: ["Cooldown"], danger: true, guides: ["suspend-terminate"],
+  },
+  {
+    id: "refresh", group: "lifecycle", title: "Refresh Thing", method: "POST",
+    path: "/things/{idType}/{idValue}/refreshes", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Force a network re-attach to help resolve connectivity issues.",
+    desc: ["Refreshes a Thing by forcing a network re-attach. Useful as a first troubleshooting step when an end-customer reports no connectivity."],
+    headers: H_ASYNC, pathParams: P_ID, bodyFields: [CUSTOM_REF],
+    body: { customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing refreshed"),
+    errors: "4001, 4002, 4003, 4004",
+    states: ["Activation-Ready", "Active", "Suspended", "Cooldown"],
+  },
+
+  /* ========================= eSIM PROFILES ========================= */
+  {
+    id: "get-esim-profile", group: "esim", title: "Get eSIM consumer profile", method: "POST",
+    path: "/things/consumer-profile/release", isAsync: true, scope: ["Prepaid", "eSIM"],
+    summary: "Pull the next available eSIM from your pool without a bundle (inventory step).",
+    desc: [
+      "Retrieves the next available eSIM consumer profile from your account's pool — you don't choose a profile upfront. The Thing state stays <b>Assigned</b> and the RSP state moves to <b>Released</b>. Fraud detection is disabled for the retrieved ICCID.",
+      "This is step one of the recommended two-step flow. Store the ICCID and activation code in your inventory, then call <a href='#/reference/activation-ready'>Set Thing activation-ready</a> when an order comes in.",
+      "<code>ccEnabled</code> in the notification tells you whether a Confirmation Code is required to install the profile, based on your account setting.",
+    ],
+    headers: H_ASYNC, pathParams: [], bodyFields: [CUSTOM_REF],
+    body: { customReference: "inventory-batch-2026-11-27" },
+    sync: { status: "200 OK", body: { acknowledgementId: EX.ack, customReference: "inventory-batch-2026-11-27" } },
+    asyncBody: { idType: "ICCID", idValue: EX.iccid, acknowledgementId: EX.ack, requestTime: EX.t1, notificationType: "RSP:Allocated", cause: null, executionDate: EX.t2, activationCode: "LPA:1$rsp.example.com$K2-7XQ9P-1M4TZ8", customReference: "inventory-batch-2026-11-27", ccEnabled: false, msisdn: EX.msisdn, imsi: [EX.imsi] },
+    asyncNote: "<code>confirmationCode</code> is included only when the profile has a Confirmation Code enabled.",
+    errors: "4001, 4002, 4003, 4004, 4084, 4086, 4087",
+    rsp: ["Available"], states: ["Assigned"], guides: ["inventory", "provision-esim"],
+  },
+  {
+    id: "allocate-profile", group: "esim", title: "Allocate profile by bundle ID", method: "POST",
+    path: "/things/consumer-profile/{bundleId}", isAsync: true, scope: ["Prepaid", "eSIM"],
+    summary: "Single-step: pull an eSIM, apply a bundle and return the activation code.",
+    desc: [
+      "Allocates the next available eSIM profile for the requested bundle in one call. The Thing moves to <b>Ready</b> and the RSP state to <b>Released</b>.",
+      "Two notifications are sent: <code>RSP:Allocated</code> and the activation-ready notification. Execution is complete when <b>both</b> have been received.",
+      "Only product bundles are accepted. If a roaming control is included it is set on the profile, otherwise the product default is used. Up to 30 s end-to-end — for checkout flows prefer the two-step approach.",
+    ],
+    headers: H_ASYNC,
+    pathParams: [["bundleId", "string", "required", "Product bundle ID from <a href='#/reference/eligible-products'>your catalogue</a>."]],
+    bodyFields: [
+      ["apns", "string[]", "optional", "Up to 9 APNs. Defaults to the APNs configured for your account."],
+      ["roaming control profile.id", "integer", "optional", "Defaults to the roaming control associated with the product."],
+      ["roaming control profile.group", "string", "optional", "Default <code>IOT</code> if only <code>id</code> is given."],
+      CUSTOM_REF,
+    ],
+    body: { customReference: EX.ref, "roaming control profile": { id: 12, group: "IOT" } },
+    sync: { status: "200 OK", body: { acknowledgementId: EX.ack, customReference: EX.ref } },
+    asyncBody: { idType: "ICCID", idValue: EX.iccid, acknowledgementId: EX.ack, requestTime: EX.t1, notificationType: "RSP:Allocated", cause: null, executionDate: EX.t2, activationCode: "LPA:1$rsp.example.com$K2-7XQ9P-1M4TZ8", customReference: EX.ref, ccEnabled: false, msisdn: EX.msisdn, imsi: [EX.imsi] },
+    asyncNote: "<code>confirmationCode</code> is included only when the profile has a Confirmation Code enabled.",
+    errors: "4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4011, 4016, 4017, 4020, 4021, 4030, 4077, 4079, 4086, 4087, 4095, 4103, 4104, 4105, 4947, 5000",
+    rsp: ["Available"], states: ["Assigned"], guides: ["provision-esim", "general-cash"],
+  },
+  {
+    id: "qr-code", group: "esim", title: "Get QR code by ICCID", method: "GET",
+    path: "/things/consumer-profile-codes/iccids/{iccid}/qrcode", isAsync: false, scope: ["Prepaid", "eSIM"],
+    summary: "Return a scannable PNG QR code for the eSIM profile.",
+    desc: ["Returns the QR code for an eSIM consumer profile as <code>image/png</code>. The end-customer scans it on an eSIM-compatible device to download the profile. You can also render the QR yourself from the activation code."],
+    headers: H_SYNC,
+    pathParams: [["iccid", "string", "required", "ICCID of the eSIM profile."]],
+    sync: { status: "200 OK", contentType: "image/png", body: "<binary PNG image>" },
+    errors: "4001, 4002, 4003, 4004, 4087",
+    rsp: ["Released", "Downloaded", "Installed", "Error"], states: ["Activation-Ready", "Active", "Suspended", "Cooldown"],
+    guides: ["qr-code", "provision-esim"],
+  },
+  {
+    id: "profile-codes", group: "esim", title: "Get eSIM profile attributes", method: "GET",
+    path: "/things/consumer-profile-codes/iccids/{iccid}", isAsync: false, scope: ["Prepaid", "eSIM"],
+    summary: "Re-request the activation code, confirmation code and current RSP state.",
+    desc: ["Fetches the activation code, the confirmation code (if enabled), the current RSP state and the RSP transition reason. See <a href='#/reference-page/rsp-states'>RSP states</a> for possible values."],
+    headers: H_SYNC,
+    pathParams: [["iccid", "string", "required", "ICCID of the eSIM profile."]],
+    sync: { status: "200 OK", body: { iccid: EX.iccid, codes: { activationCode: "LPA:1$rsp.example.com$K2-7XQ9P-1M4TZ8", rspState: "Installed", rspTransitionReason: "installation" } } },
+    errors: "4001, 4002, 4003, 4004, 4081, 4085, 4087",
+    rsp: ["Released", "Downloaded", "Installed", "Error"],
+  },
+  {
+    id: "release-error", group: "esim", title: "Release profile from error state", method: "POST",
+    path: "/things/consumer-profile/release/iccids/{iccid}", isAsync: true, scope: ["Prepaid", "eSIM"],
+    summary: "Force an eSIM profile from RSP Error back to Released.",
+    desc: ["Moves an eSIM profile's RSP state from <b>Error</b> to <b>Released</b> so it can be installed again. Not available for profiles that went into a fraud scenario."],
+    headers: H_ASYNC,
+    pathParams: [["iccid", "string", "required", "ICCID of the eSIM profile."]],
+    bodyFields: [CUSTOM_REF], body: { customReference: EX.ref },
+    sync: { status: "200 OK", body: { acknowledgementId: EX.ack, customReference: EX.ref } },
+    asyncBody: { idType: "ICCID", idValue: EX.iccid, acknowledgementId: EX.ack, requestTime: EX.t1, notificationType: "RSP:Released", cause: null, executionDate: EX.t2, activationCode: "LPA:1$rsp.example.com$K2-7XQ9P-1M4TZ8", customReference: EX.ref, ccEnabled: false },
+    errors: "4001, 4002, 4003, 4004, 4089",
+    rsp: ["Error"], states: ["Activation-Ready", "Active", "Suspended"], guides: ["monitoring"],
+  },
+
+  /* ========================= BUNDLES ========================= */
+  {
+    id: "provision-bundle", group: "bundles", title: "Provision roaming control and bundle", method: "POST",
+    path: "/v2/top-up/{idType}/{idValue}", isAsync: true, scope: ["Prepaid"], badge: "Stacking",
+    summary: "Add a bundle, top up a bundle, or stack up to three bundles across roaming zones.",
+    desc: [
+      "Provisions a bundle or bundle top-up to a Thing, with full support for <b>product stacking</b>: one Thing can hold up to three non-throttled product bundles at once, each with a different roaming control profile (one product per Thing). One General Cash wallet bundle can be added alongside the three.",
+      "<b>Top-up:</b> provisioning a bundle with the same roaming control as an un-expired bundle accumulates the balance and extends the validity, rather than creating a new stack entry.",
+      "Each stacked bundle activates individually on first use in its zone — by any member if the Thing is in a shared wallet. Throttled bundles are not compatible with stacking.",
+    ],
+    rules: [
+      "Subscription must be <b>Ready</b>, <b>Active</b> or <b>Suspended</b>.",
+      "Rejected if 3 product bundles are already stacked (<code>4124</code>).",
+      "Rejected if a throttled bundle is provisioned on top of a non-expired non-throttled bundle, or vice versa.",
+      "Rejected if an add-on bundle has no non-expired, non-throttled bundle with the same roaming control (<code>4123</code>).",
+      "Rejected if the bundle or roaming control isn't available for the Thing.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [
+      ["bundleID", "string", "required", "A non-throttled (stackable) bundle, or a General Cash bundle."],
+      ["roaming control profile.id", "integer", "required", "Zone the bundle applies to. Ignored for cash bundles."],
+      ["roaming control profile.group", "string", "required", "Roaming control group name."],
+      CUSTOM_REF,
+    ],
+    body: { bundleID: "FR_10GB_5D", "roaming control profile": { id: 31, group: "IOT" }, customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("roaming control and bundle stacked", { bundle: "FR_10GB_5D", roamingControlProfile: 31, roamingControlProfileGroup: "IOT" }),
+    related: "4123, 4124, 4947",
+    states: ["Activation-Ready", "Active", "Suspended"], guides: ["stacking", "top-up", "general-cash"],
+  },
+  {
+    id: "query-bundle", group: "bundles", title: "Query remaining bundle value & validity", method: "GET",
+    path: "/things/{idType}/{idValue}/bundle", isAsync: false, scope: ["Prepaid"],
+    summary: "Remaining balance, expiry and depletion flags — one entry per stacked bundle.",
+    desc: [
+      "Returns the current active bundle details including value and validity. For product stacking the list contains one entry per bundle, each with its roaming control profile. For shared wallets it returns the wallet balance.",
+      "For throttled bundles, <code>fup-mode</code> shows how the fair usage policy applies. <code>daily</code> works on a sliding 24-hour window: the balance recharges to the full value at the start of each window; once consumed, the QoS profile applies and the balance reads 0 until a new data session opens in the next window. <code>validity</code> applies the policy across the whole validity period.",
+      "Units: Data → <code>MB</code>, Cash → <code>Cents</code>, Voice → <code>Minutes</code>, SMS → <code>Units</code>.",
+    ],
+    headers: H_SYNC, pathParams: P_ID,
+    query: [["bundleType", "string", "optional", "<code>data</code> (default), <code>cash</code>, <code>sms</code> or <code>voice</code>. Use <code>cash</code> to read the General Cash balance."]],
+    sync: { status: "200 OK", body: { bundle: [
+      { "fup-qos": "Default QoS", bundleType: "Data", bundleBalance: "4096", bundleExpiry: "2026-12-02T09:14:05Z", isBundleDepleted: false, "roaming control profile": "31", "roaming control profile group": "IOT", isBundleExpired: false, uom: "MB" },
+      { "fup-qos": "Default QoS", bundleType: "Data", bundleBalance: "10240", bundleExpiry: "2026-12-10T18:02:44Z", isBundleDepleted: false, "roaming control profile": "12", "roaming control profile group": "IOT", isBundleExpired: false, uom: "MB" },
+    ], idType: "iccids", idValue: EX.iccid } },
+    errors: "4062, 4001, 4002, 4003, 4004",
+    rate: "1 request per minute per bundle",
+    states: ["Activation-Ready", "Active", "Suspended"], guides: ["balance", "stacking", "general-cash"],
+  },
+  {
+    id: "topup-history", group: "bundles", title: "Query top-up history (v2)", method: "GET",
+    path: "/v2/top-up/history/{idType}/{idValue}/{maxHistoryInDays}", isAsync: false, scope: ["Prepaid"],
+    summary: "Every bundle provisioned on a Thing (or its shared wallet) for up to 90 days.",
+    desc: [
+      "Returns the history of all provisioned bundles for a Thing for up to 90 days; larger values return the last 90 days. Roaming control fields appear only when the provisioning request changed the roaming control.",
+      "If the Thing is in a shared wallet, the response includes bundles provisioned by all current and past members, with <code>isSharedWallet: true</code>, <code>sharedWalletMembers</code> and <code>initiatedBy</code> on each bundle.",
+    ],
+    headers: H_SYNC,
+    pathParams: P_ID.concat([["maxHistoryInDays", "integer", "required", "Look-back window in days (max 90)."]]),
+    sync: { status: "200 OK", body: { bundles: [{ productBundleId: EX.bundle, requestType: "initial", value: "10240", balanceExpiry: "2026-12-04T09:14:05Z", bundleClass: "Product Bundle", "roaming control profile": 12, "roaming control profile group": "IOT", executionDate: EX.t2, addOns: [], uom: "MB" }] } },
+    extraSync: [{ title: "200 — Thing in a shared wallet", body: { isSharedWallet: true, sharedWalletMembers: [EX.iccid, EX.iccid2], bundles: [{ productBundleId: EX.bundle, initiatedBy: EX.iccid, requestType: "sharedWalletTopUp", value: "10240", balanceExpiry: "2026-12-04T09:14:05Z", bundleClass: "Product Bundle", executionDate: EX.t2, addOns: [], uom: "MB" }] } }],
+    errors: "4001, 4002, 4003, 4004",
+    states: ["Activation-Ready", "Active", "Suspended", "Cooldown"], guides: ["top-up"],
+  },
+  {
+    id: "change-roaming-bundle", group: "bundles", title: "Change roaming control and bundle", method: "PATCH",
+    path: "/things/{idType}/{idValue}/roaming/bundle", isAsync: true, scope: ["Prepaid"],
+    summary: "Replace all existing bundles and the roaming control. Remaining balances are lost.",
+    desc: [
+      "Replaces the Thing's existing bundles (Data, Cash, SMS, Voice) and roaming control with the requested ones, if available on the account. <b>Any remaining balances are lost</b>, and a live device may be forced to reconnect. Don't use this as a top-up.",
+      "Changes the product if the bundle belongs to a different product — the async notification then carries warning <code>3002</code>.",
+      "<b>Shared wallet:</b> the change applies to every member. Throttled bundles are not allowed for shared wallets. Only product bundles are accepted.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [
+      ["bundle", "string", "required", "Product bundle ID."],
+      ["roaming control profile.id", "integer", "required", "New roaming control profile."],
+      ["roaming control profile.group", "string", "required", "Roaming control group."],
+      CUSTOM_REF,
+    ],
+    body: { bundle: "GLOBAL_5GB_30D", "roaming control profile": { id: 40, group: "IOT" }, customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("roaming control and bundle changed", { bundle: "GLOBAL_5GB_30D", "roaming control profile": 40, "roaming control profile group": "IOT", warnings: [{ code: 3002, description: "Product changed" }] }),
+    errors: "4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4011, 4016, 4017, 4097, 4103, 4104, 4105, 4947, 5000",
+    states: ["Activation-Ready", "Active", "Suspended"], danger: true, guides: ["change-bundle", "general-cash"],
+  },
+  {
+    id: "direct-topup", group: "bundles", title: "Direct top-up", method: "PUT",
+    path: "/top-up/{idType}/{idValue}", isAsync: true, scope: ["Prepaid"], deprecated: true,
+    summary: "Replaced by Provision roaming control and bundle.",
+    desc: ["Deprecated after the product stacking release. Use <a href='#/reference/provision-bundle'>Provision roaming control and bundle</a> instead.", "Tops up the Thing with the bundle value. Cannot be used with throttled bundles. On a shared wallet member in Activation-Ready, all members are activated."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["bundleID", "string", "required", "Bundle to top up with."]],
+    body: { bundleID: EX.bundle },
+    sync: { status: "202 Accepted", body: ACK(false) },
+    asyncBody: asyncBase("thing topped up", { bundleId: EX.bundle, includesActivation: false, plannedActiveEndDate: "2027-02-25T09:14:05Z" }),
+    states: ["Activation-Ready", "Active"],
+  },
+  {
+    id: "topup-history-v1", group: "bundles", title: "Query direct top-up history", method: "GET",
+    path: "/top-up/history/{idType}/{idValue}/{maxHistoryInDays}", isAsync: false, scope: ["Prepaid"], deprecated: true,
+    summary: "Replaced by Query top-up history (v2).",
+    desc: ["Deprecated. Use <a href='#/reference/topup-history'>Query top-up history (v2)</a>."],
+    headers: H_SYNC, pathParams: P_ID.concat([["maxHistoryInDays", "integer", "required", "Look-back window in days (max 90)."]]),
+    sync: { status: "200 OK", body: [{ productBundleId: EX.bundle, initial: { value: "10240", balanceExpiry: "2026-12-04T09:14:05Z", bundleClass: "Product Bundle" }, executionDate: EX.t2, addOns: [] }] },
+    errors: "4001, 4002, 4003, 4004",
+  },
+
+  /* ========================= SHARED WALLET ========================= */
+  {
+    id: "wallet-add", group: "wallet", title: "Add Thing to shared wallet", method: "POST",
+    path: "/sharedWallet/{idType}/{idValue}", isAsync: true, scope: ["Prepaid"], badge: "Family plan",
+    summary: "Create a family plan, or add a member to an existing one.",
+    desc: [
+      "Groups two prepaid Things into a shared wallet. The Thing in the <b>URL</b> is the existing group or the primary (creator); the Thing in the <b>body</b> is the new member. If the URL Thing isn't in a wallet yet, a new wallet is created.",
+      "The URL Thing keeps its bundles and roaming controls. The body Thing must not already be in a wallet; its bundles and roaming controls are discarded when it joins.",
+      "A new member moves forward to the wallet's lifecycle state. Adding an Active Thing to a Ready wallet activates the whole wallet. Every member has equal privileges.",
+    ],
+    rules: [
+      "Creator must be Ready, Active or Suspended, and must not hold a throttled bundle (<code>4120</code>, <code>4121</code>).",
+      "Maximum five Things per wallet (<code>4112</code>).",
+      "Both Things must be in the same account (<code>4113</code>); the new member must not be in another wallet (<code>4111</code>).",
+    ],
+    headers: H_ASYNC,
+    pathParams: [["idType", "string", "required", "Identifier type of the group or primary Thing."], ["idValue", "string", "required", "Identifier of the group or primary Thing."]],
+    bodyFields: [["idType", "string", "required", "Identifier type of the new member."], ["idValue", "string", "required", "Identifier of the new member."], CUSTOM_REF],
+    body: { idType: "iccids", idValue: EX.iccid2, customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("added to shared wallet", { groupMembers: [EX.iccid, EX.iccid2] }),
+    related: "4110, 4111, 4112, 4113, 4114, 4116, 4117, 4120, 4121, 4122",
+    states: ["Activation-Ready", "Active", "Suspended"], guides: ["family-plan"],
+  },
+  {
+    id: "wallet-query", group: "wallet", title: "Query shared wallet members", method: "GET",
+    path: "/sharedWallet/{idType}/{idValue}", isAsync: false, scope: ["Prepaid"],
+    summary: "Snapshot of the group: creator, creation date and current members.",
+    desc: ["Returns all active members of a shared wallet with the creator and creation date. Query with the identifier (ICCID, IMSI or MSISDN) of any current member."],
+    headers: H_SYNC, pathParams: P_ID,
+    sync: { status: "200 OK", body: { createdBy: EX.iccid, createdDate: "2026-11-20T10:31:00Z", groupMembers: [EX.iccid, EX.iccid2] } },
+    related: "4115", guides: ["family-plan"],
+  },
+  {
+    id: "wallet-remove", group: "wallet", title: "Remove Thing from shared wallet", method: "DELETE",
+    path: "/sharedWallet/{idType}/{idValue}", isAsync: true, scope: ["Prepaid"],
+    summary: "Detach a member. It keeps its state and roaming control but leaves with zero balance.",
+    desc: [
+      "Removes the Thing in the URL from its shared wallet. Its lifecycle state is unchanged; it inherits only the wallet's roaming controls, with an <b>empty balance</b> — provision a new bundle to restore connectivity.",
+      "To close a family plan, remove its members one by one.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID, bodyFields: [CUSTOM_REF],
+    body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("removed from shared wallet", { idValue: EX.iccid2, groupMembers: [EX.iccid] }),
+    related: "4115, 4119", guides: ["family-plan"],
+  },
+
+  /* ========================= QUERY ========================= */
+  {
+    id: "query-thing", group: "query", title: "Query Thing resources and settings", method: "GET",
+    path: "/things/{idType}/{idValue}", isAsync: false, scope: ["Prepaid", "Postpaid"],
+    summary: "Current status, identifiers, services, APNs, roaming control and dates.",
+    desc: ["Returns the current network state of the Thing. Values may be absent if they don't apply — for Assigned Things, roaming controls, services and APNs may be omitted; for Things on stackable bundles, roaming controls are omitted (use <a href='#/reference/query-bundle'>Query bundle</a> instead)."],
+    headers: H_SYNC, pathParams: P_ID,
+    sync: { status: "200 OK", body: { thing: { eid: "89049032000001000000123456789012", profiles: [{ services: SERVICES_RES, imsis: [EX.imsi], apns: ["euicc.apnconnect.com"], msisdn: EX.msisdn, iccid: EX.iccid, status: "Active", "activation date": "2026-11-27T11:02:10Z", "status since": "2026-11-27T11:02:10Z", "subscription expiry date": "2027-02-25T11:02:10Z", "activation ready date": "2026-11-27T09:14:05Z", "ready validity end date": "2027-11-27T09:14:05Z", "ready validity transition state": "Cooldown", "roaming control profile": 12, "roaming control profile group": "IOT", "inventory reference": "INV-0045", alias1: "Customer 88213", alias2: "", alias3: "", alias4: "" }] } } },
+    states: ["Assigned", "Activation-Ready", "Active", "Suspended", "Cooldown"], guides: ["monitoring"],
+  },
+  {
+    id: "query-thing-product", group: "query", title: "Query Thing product", method: "GET",
+    path: "/things/{idType}/{idValue}/products", isAsync: false, scope: ["Prepaid", "Postpaid"],
+    summary: "Product currently assigned to the Thing.",
+    desc: ["Returns the current product information of the Thing."],
+    headers: H_SYNC, pathParams: P_ID,
+    sync: { status: "200 OK", body: { products: [{ id: "PRD-TRAVEL-EU", name: "Travel eSIM Europe", tier: 1, "start date": "2026-11-27" }], "subscription services": ["data"] } },
+    states: ["Assigned", "Activation-Ready", "Active", "Suspended", "Cooldown"],
+  },
+  {
+    id: "eligible-products", group: "query", title: "Query eligible products and bundles", method: "GET",
+    path: "/account/products", isAsync: false, scope: ["Prepaid", "Postpaid"],
+    summary: "Your catalogue: products, bundles (value, validity, unit) and roaming control profiles.",
+    desc: [
+      "Returns every product and bundle available to your account. Use it to build and refresh your product catalogue.",
+      "Throttled bundles include <code>fup-mode</code> (<code>daily</code> | <code>validity</code>) and the applied <code>fup-qos</code> profile. General Cash bundles are identified by <code>usageType</code> and <code>uom: Cents</code>; their <code>value</code> is in cents.",
+      "The roaming control returned per product is only the default — you can override it when you provision a bundle.",
+    ],
+    headers: H_SYNC, pathParams: [],
+    sync: { status: "200 OK", body: [{ id: "PRD-TRAVEL-EU", name: "Travel eSIM Europe", mrc: "0", dataPooling: false, mno: "TRVL", type: "prepaid", retired: false, tier: 1, data_qos: ["Default QoS"], bundles: [
+      { id: EX.bundle, usageType: "data", name: "Europe 10GB 7 days", value: 10240, bundleClass: "Product Bundle", "fup-qos": "Default QoS", uom: "MB", "validity period": 7, categories: [] },
+      { id: "EU_UNL_DAILY_7D", usageType: "data", name: "Europe Unlimited daily FUP", value: 2048, bundleClass: "Product Bundle", "fup-qos": "QoS2 (512 kbps DL / 512 kbps UL)", "fup-mode": "daily", uom: "MB", "validity period": 7, categories: [] },
+      { id: "CASH_10EUR", usageType: "cash", name: "General Cash 10", value: 1000, bundleClass: "Product Bundle", uom: "Cents", categories: [] },
+    ], "roaming control profiles": [{ id: "12", group: "IOT" }, { id: "31", group: "IOT" }] }] },
+    guides: ["catalogue", "general-cash", "daily-fup"],
+  },
+  {
+    id: "country-networks", group: "query", title: "Query countries and networks", method: "GET",
+    path: "/account/countryAndNetwork", isAsync: false, scope: ["Prepaid", "Postpaid"],
+    summary: "Full list of countries and networks (MCC/MNC) for syncing into your app.",
+    desc: ["Fetches the entire list of countries and networks. Use it to keep your application's country/network list in sync — not for per-request lookups."],
+    headers: H_SYNC, pathParams: [],
+    sync: { status: "200 OK", body: [{ networkID: "208-10", countryCode: "208", countryName: "France", networkCode: 10, networkName: "SFR" }, { networkID: "262-01", countryCode: "262", countryName: "Germany", networkCode: 1, networkName: "Telekom" }] },
+    rate: "10 requests per 7-day period",
+  },
+
+  /* ========================= CONFIG ========================= */
+  {
+    id: "change-roaming", group: "config", title: "Change roaming control profile", method: "POST",
+    path: "/things/{idType}/{idValue}/roaming/zones", isAsync: true, scope: ["Postpaid"],
+    summary: "Assign a new roaming control profile to a Thing.",
+    desc: ["Assigns a new Roaming Control Profile to a Thing. For prepaid Travel eSIM use <a href='#/reference/change-roaming-bundle'>Change roaming control and bundle</a>."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["profile", "integer", "required", "Roaming control profile ID."], ["group", "string", "optional", "Default <code>IOT</code>."], CUSTOM_REF],
+    body: { profile: 12, group: "IOT", customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing roaming profile changed", { "roaming profile": "12" }),
+  },
+  {
+    id: "add-service", group: "config", title: "Add network service", method: "POST",
+    path: "/things/{idType}/{idValue}/services", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Enable voice-mo, voice-mt, sms-mo or sms-mt.",
+    desc: ["Adds a network service to a Thing. Supported services: <code>voice-mo</code>, <code>voice-mt</code>, <code>sms-mo</code>, <code>sms-mt</code>."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["service", "string", "required", "Service to add."], CUSTOM_REF],
+    body: { service: "sms-mt", customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing service added", { service: "sms-mt" }),
+    states: ["Activation-Ready", "Active", "Suspended"],
+  },
+  {
+    id: "remove-service", group: "config", title: "Remove network service", method: "DELETE",
+    path: "/things/{idType}/{idValue}/services/{service}", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Disable a network service on a Thing.",
+    desc: ["Removes a network service from a Thing. Supported services: <code>voice-mo</code>, <code>voice-mt</code>, <code>sms-mo</code>, <code>sms-mt</code>."],
+    headers: H_ASYNC, pathParams: P_ID.concat([["service", "string", "required", "Service to remove."]]),
+    bodyFields: [CUSTOM_REF], body: { customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing service removed", { service: "sms-mt" }),
+    states: ["Activation-Ready", "Active", "Suspended"],
+  },
+  {
+    id: "add-apn", group: "config", title: "Add access point name", method: "POST",
+    path: "/things/{idType}/{idValue}/data/apns/{apn}", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Attach an APN already allocated to your account.",
+    desc: ["Adds an access point name to a Thing. The APN must already be allocated to your account."],
+    headers: H_ASYNC, pathParams: P_ID.concat([["apn", "string", "required", "Access point name."]]),
+    bodyFields: [CUSTOM_REF], body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing apn added", { apnName: "internet.apnconnect.com" }),
+    states: ["Activation-Ready", "Active", "Suspended"],
+  },
+  {
+    id: "remove-apn", group: "config", title: "Remove access point name", method: "DELETE",
+    path: "/things/{idType}/{idValue}/data/apns/{apn}", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Detach an APN from a Thing.",
+    desc: ["Removes an access point name from a Thing."],
+    headers: H_ASYNC, pathParams: P_ID.concat([["apn", "string", "required", "Access point name."]]),
+    bodyFields: [CUSTOM_REF], body: { customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing apn removed", { apnName: "internet.apnconnect.com" }),
+    states: ["Activation-Ready", "Active", "Suspended"],
+  },
+  {
+    id: "change-product", group: "config", title: "Change Thing product", method: "PATCH",
+    path: "/things/{idType}/{idValue}/products", isAsync: true, scope: ["Postpaid"],
+    summary: "Postpaid only — no longer supports prepaid subscriptions.",
+    desc: ["Changes the product of a postpaid Thing (product ID only). On Things that have reached Active, the change is scheduled for the start of the next bill cycle. Not allowed in Cooldown or Terminated.", "<b>Prepaid:</b> deprecated — use <a href='#/reference/change-roaming-bundle'>Change roaming control and bundle</a>."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["productID", "string", "required", "Commercial product ID."], ["assigneeAccountID", "string", "conditional", "Required when setting a product for a child account."], CUSTOM_REF],
+    body: { productID: "PRD-IOT-EU-1GB", customReference: EX.ref },
+    sync: { status: "200 OK | 202 Accepted", body: ACK() },
+    asyncBody: asyncBase("product assigned", { productID: "PRD-IOT-EU-1GB", scheduledFor: "2026-12-01", warnings: [] }),
+  },
+  {
+    id: "set-alias", group: "config", title: "Set alias", method: "POST",
+    path: "/things/{idType}/{idValue}/alias", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Store free-text labels (alias 1–4) on a Thing.",
+    desc: ["Sets one of four free-text alias fields. Aliases don't affect the service. Max 100 characters: letters, numbers, whitespace and <code>- . _</code>. Handy for storing your order or customer reference."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["alias", "string", "required", "Alias text."], ["aliasNo", "integer", "required", "1–4."], CUSTOM_REF],
+    body: { alias: "Customer 88213", aliasNo: 1, customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing alias changed", { alias: "Customer 88213", aliasNo: 1 }),
+    states: ["Assigned", "Activation-Ready", "Active", "Suspended", "Cooldown"],
+  },
+  {
+    id: "delete-alias", group: "config", title: "Delete alias", method: "DELETE",
+    path: "/things/{idType}/{idValue}/alias", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Clear an alias field (same as setting it to \"\").",
+    desc: ["Clears one of the four alias fields."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["aliasNo", "integer", "required", "1–4."], CUSTOM_REF],
+    body: { aliasNo: 1, customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing alias changed", { alias: "", aliasNo: 1 }),
+    states: ["Assigned", "Activation-Ready", "Active", "Suspended", "Cooldown"],
+  },
+
+  /* ========================= MESSAGING ========================= */
+  {
+    id: "send-sms", group: "messaging", title: "Send A2P SMS", method: "POST",
+    path: "/things/{idType}/{idValue}/sms", isAsync: true, scope: ["Prepaid", "Postpaid"],
+    summary: "Send a plain-text SMS to a Thing from a predefined sender ID.",
+    desc: [
+      "Sends a plain-text SMS (no binary) to one of your Things using a predefined sender ID. Concatenated SMS is supported.",
+      "<code>sms-mt</code> must be enabled on the Thing, and the Thing must be Active and attached to a network with the device powered on. Notifications are generated for submit and for delivery.",
+    ],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["senderID", "string", "required", "Alphanumeric sender ID from your permitted list."], ["message", "string", "required", "Plain UTF-8 text."], ["message_timeout", "integer", "optional", "Expiry in minutes. Default 2880 (48 h)."], CUSTOM_REF],
+    body: { senderID: "TravelSIM", message: "Welcome to France! Your 10GB Europe bundle is now active.", message_timeout: 60, customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("sms submitted", { senderID: "TravelSIM", message_timeout: 60 }),
+    extraAsync: [{ title: "Delivery notification", body: asyncBase("sms delivered", { senderID: "TravelSIM" }) }],
+    states: ["Active"],
+  },
+
+  /* ========================= NOTIFICATIONS ========================= */
+  {
+    id: "set-urls", group: "notifications", title: "Set notification target URL", method: "POST",
+    path: "/account/urls", isAsync: false, scope: ["Prepaid", "Postpaid"],
+    summary: "Register the HTTPS endpoint that receives every push notification.",
+    desc: [
+      "Sets the target URL(s) for push notifications and enables them for your account. One endpoint receives all notification types. All URLs must be HTTPS. Send an empty array <code>[]</code> to stop notifications.",
+      "A test notification is sent to each URL. The configuration is saved only when your endpoint answers the test with a success HTTP code; it then <b>replaces</b> all current URLs. Any non-success response leaves the configuration unchanged and the call returns an error (<code>4031</code>).",
+    ],
+    headers: H_SYNC, pathParams: [],
+    bodyRaw: true, bodyFields: [["[ ]", "string[]", "required", "Array of HTTPS URLs."]],
+    body: ["https://hooks.example.com/trvl/notifications"],
+    sync: { status: "202 Accepted", body: ACK(false) },
+    asyncTitle: "Test notification sent to your URL",
+    asyncBody: asyncBase("url changed"),
+    related: "4031, 4032", guides: ["monitoring"],
+  },
+  {
+    id: "webhook", group: "notifications", title: "Notification endpoint (your server)", method: "POST",
+    path: "{your-target-url}", isAsync: false, scope: ["Prepaid", "Postpaid"], webhook: true,
+    summary: "The request the platform sends to you, and the response it expects.",
+    desc: [
+      "Every asynchronous result and system event is POSTed to the URL you registered with <a href='#/reference/set-urls'>Set notification target URL</a>. The body is the async notification documented on each endpoint, or one of the <a href='#/reference-page/notifications'>system notifications</a>.",
+      "Reply <code>200</code> with the body below. No custom headers are expected. Return <code>500</code> with the error-details structure if you can't process it.",
+    ],
+    headers: [], pathParams: [],
+    bodyLabel: "Example request from the platform",
+    body: { eID: null, idType: "iccid", requestTime: "2025-09-23T12:09:41.852Z", executionDate: "2025-09-23T12:10:12.128Z", notificationType: "RSP:Allocated", cause: null, activationCode: "*****BAKT***NSQF7PGXA***", ccEnabled: false, msisdn: "3197******480", imsis: ["2040463901*****"], idValue: "891039000010*******", acknowledgementID: "c7d5bbas-d3ii-4f2e-8fe3-18b76a627asc" },
+    sync: { status: "200 OK — your response", body: { result: "OK", result_id: "0022*****8", result_code: 200, result_description: "Notification received" } },
+  },
+
+  /* ========================= THRESHOLDS ========================= */
+  {
+    id: "set-thresholds", group: "thresholds", title: "Set thresholds", method: "POST",
+    path: "/things/{idType}/{idValue}/thresholds", isAsync: true, scope: ["Postpaid"],
+    summary: "Warning and suspend thresholds per service.",
+    desc: ["Sets usage thresholds per service (data, voice, SMS). Each service has a <b>warning</b> threshold (notification only) and a <b>suspend</b> threshold (service restricted + notification). Only one Set Thresholds request per Thing can run at a time. Default units: data <code>MB</code>, voice <code>min</code>; SMS has none."],
+    headers: H_ASYNC, pathParams: P_ID,
+    bodyFields: [["thresholds[].service", "string", "required", "<code>data</code>, <code>voice</code> or <code>sms</code>."], ["thresholds[].action", "string", "required", "<code>warning</code> or <code>suspend</code>."], ["thresholds[].value", "integer", "conditional", "Required unless <code>unset</code> is true."], ["thresholds[].uom", "string", "optional", "Defaults per service."], ["thresholds[].unset", "boolean", "optional", "Default false. True removes the threshold."], CUSTOM_REF],
+    body: { thresholds: [{ service: "data", unset: true, action: "warning" }, { service: "data", unset: false, value: 10, uom: "MB", action: "suspend" }], customReference: EX.ref },
+    sync: { status: "202 Accepted", body: ACK() },
+    asyncBody: asyncBase("thing thresholds changed", { service: "data", thresholds: [{ value: 10, uom: "MB", action: "suspend" }] }),
+  },
+  {
+    id: "query-thresholds", group: "thresholds", title: "Query thresholds", method: "GET",
+    path: "/things/{idType}/{idValue}/thresholds", isAsync: false, scope: ["Postpaid"],
+    summary: "Thresholds set on a Thing.",
+    desc: ["Returns all thresholds with a value for a Thing, optionally filtered by service."],
+    headers: H_SYNC, pathParams: P_ID,
+    query: [["service", "string", "optional", "<code>data</code>, <code>voice</code> or <code>sms</code>."]],
+    sync: { status: "200 OK", body: { idType: "iccids", idValue: EX.iccid, thresholds: [{ service: "data", value: 8, uom: "MB", action: "warning" }, { service: "data", value: 10, uom: "MB", action: "suspend" }] } },
+  },
+  {
+    id: "available-thresholds", group: "thresholds", title: "Query available thresholds", method: "GET",
+    path: "/account/thresholds", isAsync: false, scope: ["Postpaid"],
+    summary: "Threshold values your account may use.",
+    desc: ["Returns the valid threshold values for your account, optionally filtered by service."],
+    headers: H_SYNC, pathParams: [],
+    query: [["service", "string", "optional", "<code>data</code>, <code>voice</code> or <code>sms</code>."]],
+    sync: { status: "200 OK", body: [{ service: "data", values: [3, 5, 8], uom: "MB" }] },
+  },
+];
+
+/* Reference pages: errors, notifications, RSP states, changelog, glossary */
+const ERROR_CODES = [
+  ["4000", "400", "Request body missing or not parsable"], ["4001", "400", "id type invalid"], ["4002", "400", "id value invalid"],
+  ["4003", "404", "id value not recognized"], ["4004", "400", "The designated account is blocked"], ["4005", "401", "Account not authorized"],
+  ["4006", "400", "Invalid product"], ["4007", "400", "Product not available for this account"], ["4008", "400", "Product not active on this account"],
+  ["4009", "400", "Thing does not have a product assigned"], ["4010", "400", "Thing assigned product is not active"], ["4011", "400", "Thing network state not supported"],
+  ["4012", "400", "Thing is blocked"], ["4013", "400", "Thing already has an assigned product"], ["4015", "400", "Thing not provisioned on the network"],
+  ["4016", "400", "No response URLs have been provided"], ["4017", "400", "No product ID or bundle ID has been provided"], ["4018", "400", "Thing / resource already in requested state"],
+  ["4019", "400", "Thing already operationally active"], ["4020", "400", "Unknown APN(s) provided"], ["4021", "400", "Thing is terminated"],
+  ["4022", "400", "Competing Thing request not fulfilled yet"], ["4023", "400", "Thing network service not supported"], ["4024", "400", "Thing resource is mandatory and can't be removed"],
+  ["4025", "400", "Thing resource not provided"], ["4026", "400", "Invalid Thing resource value provided"], ["4027", "400", "Adding this APN would exceed the maximum number of APNs"],
+  ["4028", "400", "Removing this APN would go below the minimum number of APNs"], ["4030", "400", "Provided APN contains invalid characters"], ["4031", "400", "Test notification not accepted"],
+  ["4032", "400", "HTTPS required for all URLs"], ["4033", "400", "This APN cannot be removed"], ["4034", "400", "No connection to be forcefully reconnected"],
+  ["4062", "400", "Query bundle operation not allowed in postpaid service"], ["4077", "400", "Account not authorized for the operation"], ["4079", "400", "Thing not in a valid lifecycle state for this request"],
+  ["4081", "400", "Activation/Confirmation codes not available"], ["4083", "400", "No available eSIM profile in the account"], ["4084", "400", "RSP state not available"],
+  ["4085", "400", "Not a downloadable profile"], ["4086", "400", "RSP state is not supported for Allocate operation"], ["4087", "400", "Token does not belong to the platform managing this Thing"],
+  ["4089", "400", "Thing not releasable as not in RSP Error state"], ["4090", "400", "RSP profile information not available"], ["4091", "400", "This Thing does not exist"],
+  ["4093", "400", "Passing both product ID and bundle ID in one call is not supported"], ["4094", "400", "Bundle ID not supported for postpaid product change"],
+  ["4095", "400", "Bundle class other than Product Bundle not supported for Assigned → Activation-Ready"], ["4096", "400", "Add-on bundles cannot be used for product change"],
+  ["4097", "400", "Add-on bundle class not allowed"], ["4098", "400", "Throttled bundle cannot be topped up"], ["4099", "400", "Top-up not allowed with throttled bundle"],
+  ["4100", "400", "Bundle ID for product change is not supported in this state"], ["4101", "400", "Product ID for product change is not supported in this state"],
+  ["4102", "400", "eSIM was not released using Get eSIM consumer profile"], ["4103", "400", "Response URLs must include protocol http or https"],
+  ["4104", "400", "Localhost response URLs cannot be used as return address"], ["4105", "400", "Response URLs contain restricted characters"],
+  ["4110", "400", "Attempting to make a subscription share its wallet with itself"], ["4111", "400", "Thing to add is already in a shared wallet"],
+  ["4112", "400", "Shared wallet size already at maximum"], ["4113", "400", "Things must be in the same account"], ["4114", "400", "Shared wallet not available"],
+  ["4115", "400", "Thing not in a shared wallet"], ["4116", "400", "Throttled bundles are not allowed for shared wallet Things"], ["4117", "400", "This SIM type is not allowed in shared wallets"],
+  ["4118", "400", "Failed to perform the provisioning operation on OCS"], ["4119", "400", "Failed to remove Thing from shared wallet on OCS"],
+  ["4120", "400", "Creator Things in Activation-Ready state cannot have throttled bundles"], ["4121", "400", "Creator Things in Active/Suspended state cannot have throttled bundles"],
+  ["4122", "400", "Account is not prepaid"], ["4123", "400", "Add-on bundle has no matching balance to stack on"], ["4124", "400", "Product bundle stacking limit exceeded"],
+  ["4932", "400", "Bundle ID does not exist on target account"], ["4940", "400", "Thing does not exist for this account / this version of top-up API is not supported for this Thing"],
+  ["4947", "400", "Bundle ID does not match product"], ["4998", "400", "JSON parse failure (message explains how the JSON is malformed)"], ["4999", "400", "User error (autogenerated message)"],
+  ["5002", "500", "Update requested, but network failed to confirm. The change might still be processing."], ["5003", "500", "Request is valid but currently not supported. Contact us."],
+  ["5004", "503", "Service is disabled"], ["5006", "503", "This feature has been disabled"], ["5007", "400", "SIM already exists"], ["5008", "500", "Threshold update failed"],
+];
+
+const HTTP_CODES = [["200", "OK"], ["201", "Created"], ["202", "Accepted"], ["203", "Partial information"], ["204", "No response"], ["400", "Bad request"], ["401", "Unauthorized"], ["402", "Payment required"], ["403", "Forbidden"], ["404", "Not found"], ["409", "Conflict"], ["429", "Too many requests"], ["500", "Internal server error"], ["503", "Service unavailable"]];
+
+const NOTIFS = {
+  general: [
+    ["Thing activated", "Thing activated", "A Thing becomes active for the first time."],
+    ["Thing cooldown", "Thing moved to cooldown state", "A Thing moves to cooldown via system processes."],
+    ["Country network attach", "Country Attach Notification - SIM changes Country", "First network attach, and each time the subscription moves to a different country."],
+    ["Ready validity expiry warning", "ReadyValidityExpiryWarning", "Ready validity ends within 48 hours; the subscription will transition to Active or Cooldown."],
+  ],
+  prepaid: [
+    ["Bundle validity warning", "BundleValidityExpiryWarning", "Bundle validity period will end soon."],
+    ["Bundle validity expiry", "BundleValidityExpiry", "Bundle validity period has expired."],
+    ["Subscription validity expiry", "Cooldown", "Subscription validity period has expired."],
+    ["Low bundle value", "BundleLowUsage", "Bundle is low (200 MB for Travel eSIM). For throttled bundles may fire twice: pre-throttle value, then FUP max."],
+    ["Bundle depleted", "BundleDepletion", "Bundle too low to use. For throttled bundles may fire twice: throttling starts, then FUP max reached."],
+    ["Balance activated", "BalanceActivated", "Customer starts data consumption in the destination country."],
+  ],
+  rsp: [
+    ["Downloaded", "RSP:DOWNLOADED", "profile is downloaded"], ["Installed", "RSP:INSTALLED", "installation"], ["Enabled", "RSP:INSTALLED", "profile enabled"],
+    ["Disabled", "RSP:INSTALLED", "profile disabled"], ["Deleted", "RSP:RELEASED", "profile deleted"], ["Released", "RSP:RELEASED", "(blank — new profile allocated)"],
+    ["Error to released", "RSP:RELEASED", "error to released"], ["Download / install error", "RSP:ERROR", "download, installation error"], ["User reject", "RSP:ERROR", "user reject"],
+    ["Confirmation code max attempts", "RSP:ERROR", "confirmation code max attempts"], ["Download max attempts", "RSP:ERROR", "download max attempts"],
+    ["Device not eligible", "RSP:ERROR", "device not eligible"], ["Fraud", "RSP:UNAVAILABLE", "Fraud"],
+  ],
+  samples: [
+    ["Standard layout", { idType: "<type of id>", idValue: "<value of id>", notificationType: "<type of notification>", executionDate: "<date/time when event was triggered>", cause: "<reason triggering the event>" }],
+    ["Country network attach", { idType: "msisdns", idValue: "3197012345678", notificationType: "Country Attach Notification - SIM changes Country", networkID: "208-10", countryCode: "208", networkCode: "10", eventTime: "2026-11-27T11:02:10Z", countryName: "France", networkName: "SFR" }],
+    ["Balance first use", { idType: "msisdn", idValue: "3197012345678", notificationType: "balance activated", activationDate: "2026-11-27T11:02:10Z", executionDate: "2026-11-27T11:02:11Z", cause: "bundle first use", "roaming control profile": "31", "roaming control profile group": "IOT", bundleType: "Data" }],
+    ["Bundle depletion / expiry warning", { idType: "msisdns", idValue: "3197012345678", notificationType: "BundleLowUsage", expiryDate: "2026-12-02T09:14:05Z", executionDate: "2026-11-30T16:40:00Z", "roaming control profile": "31", "roaming control profile group": "IOT", bundleType: "Data" }],
+    ["Ready validity expiry warning", { idType: "msisdns", idValue: "3197012345678", notificationType: "Ready validity expiry warning", expiryDate: "2027-11-27T09:14:05Z", executionDate: "2027-11-25T09:14:05Z", responseText: "Ready validity period will end within 48 hours", targetState: "Cooldown" }],
+    ["eSIM consumer profile (RSP)", { idType: "MSISDN", idValue: "3197012345678", notificationType: "RSP:DOWNLOADED", cause: "profile is downloaded", executionDate: "2026-11-27T10:58:41Z", eId: "89049032000001000000123456789012" }],
+    ["Threshold triggered (legacy, postpaid)", { idType: "<type of id>", idValue: "<value of id>", service: "data", value: 10, uom: "MB", suspended: true, actionType: "suspend", timestamp: "<date/time>" }],
+  ],
+};
+
+const RSP_STATES = [
+  ["Available", "—", "Pre-provisioned; in your pool, no bundle."],
+  ["Released", "— / profile deleted", "Allocated to your account and installable. Also returned when the end user deletes the profile."],
+  ["Downloaded", "download", "End user downloaded the profile to the device."],
+  ["Installed", "installation · profile enabled · profile disabled", "Installed, enabled or disabled on the device."],
+  ["Error", "confirmation code max attempts · download max attempts · user reject · download/installation error · device not eligible", "A lifecycle action failed. Recover with Release profile from error state."],
+  ["Unavailable", "fraud", "Fraud detected. Non-usable and irreversible."],
+];
+
+const CHANGELOG = [
+  ["EN.1.46", "2026-07-21", ["Balance first-use notification structure added."]],
+  ["EN.1.45", "2026-06-10", ["<code>uom</code> added to top-up history v2 and Query remaining bundle.", "Possible <code>uom</code> values on eligible products.", "<code>bundleType</code> on notifications.", "Multiple FUP QoS profiles."]],
+  ["EN.1.44", "2026-04-27", ["<code>fup-mode</code> for throttled bundles on eligible products, query bundle and top-up history v2."]],
+  ["EN.1.42–1.43", "2026-03 / 04", ["New: Provision roaming control and bundle (product stacking).", "Query Thing resources omits roaming control for stacked bundles.", "Query bundle returns roaming control per stacked bundle.", "New stacking error codes; sample async notifications."]],
+  ["EN.1.38–1.41", "2026-01 / 03", ["New: Add to / Remove from / Query shared wallet.", "Change roaming & bundle, direct top-up, top-up history v2, activate and cooldown updated for shared wallets.", "Change product deprecated for prepaid."]],
+  ["EN.1.35–1.37", "2025", ["Choose roaming control on Activation-ready and Allocate.", "New: Change Thing roaming control and bundle.", "New: Query top-up history v2; v1 deprecated.", "New error codes 4932 and 4940."]],
+];
+
+const GLOSSARY = [
+  ["Thing", "Any object that uses mobile network resources to communicate — for Travel eSIM, the end-customer's subscription. Linked to one eSIM."],
+  ["Subscription", "A prepaid product applied to an eSIM. Holds bundles, roaming controls and a lifecycle state."],
+  ["Bundle", "Prepaid package defined by data value, validity period and coverage."],
+  ["Add-on bundle", "A bundle that tops up an existing product bundle with the same roaming control. Can't be used for initial provisioning."],
+  ["Roaming control profile", "Identifies the network zones where services can be used, by ID and group. Errors may call it a resource."],
+  ["Shared wallet", "Up to five subscriptions sharing one wallet, roaming control and bundle (family plan)."],
+  ["Product stacking", "Up to three non-throttled bundles from different zones on one subscription or wallet."],
+  ["General Cash", "Prepaid monetary balance (in cents) that charges eligible usage."],
+  ["FUP", "Fair usage policy — throttled bundles reduce speed (QoS) after the allowance, daily or over the validity."],
+  ["RSP", "Remote SIM Provisioning — the platform that manages eSIM profile states."],
+  ["Activation code / Confirmation code", "The code (AC) in the QR used to download the profile, and the optional extra code (CC) required to install it."],
+  ["ICCID · IMSI · MSISDN · EID", "SIM card ID · subscriber identity · phone number · eUICC (embedded SIM) ID."],
+  ["MCC / MNC", "Mobile country code / mobile network code."],
+  ["Customer / End-customer", "You, the TRVL customer who resells eSIMs / the traveller using the eSIM."],
+];
+
+/* Use-case guides — adapted from the Travel eSIM API Usage Guide v2.0 */
+const GUIDE_CATS = [
+  { id: "pre", name: "Pre-purchase", desc: "Set up your catalogue and eSIM stock before customers buy." },
+  { id: "post", name: "Sell & provision", desc: "Deliver an eSIM to an order in seconds." },
+  { id: "plans", name: "Advanced plans", desc: "Family plans, product stacking, cash wallets and daily FUP." },
+  { id: "ops", name: "Operate & support", desc: "Balances, top-ups, monitoring, suspension and refunds." },
+];
+
+const GUIDES = [
+  {
+    id: "catalogue", cat: "pre", title: "Build your product catalogue", time: "10 min",
+    summary: "Pull bundles from your account and turn them into retail plans.",
+    intro: [
+      "A sellable plan combines a <b>bundle</b> (data value, validity, QoS) with a <b>roaming control</b> (where it works — Europe, a single country, global). Keeping them separate lets you sell the same bundle in several zones.",
+      "Bundle ID, value and validity come from the API. Plan name and retail price are yours. Coverage comes from the Product Offering document shared by your Service Manager.",
+    ],
+    table: { head: ["Attribute", "Source", "Notes"], rows: [
+      ["Bundle ID", "API / offline", "Unique key used in every provisioning call. Never change it; don't show it to end-customers."],
+      ["Value", "API / offline", "Data value, e.g. 5 GB, 10 GB (returned in MB)."],
+      ["Validity", "API / offline", "e.g. 3 days, 7 days."],
+      ["Plan name", "You", "One per roaming control, e.g. “Europe 10GB”."],
+      ["Retail price", "You", "Your price for that plan."],
+      ["Coverage", "Offline", "Roaming control list from the Product Offering document."],
+    ] },
+    steps: [
+      { title: "Fetch eligible bundles", api: "eligible-products", mode: "SYNC", you: "Trigger a catalogue refresh from your back office.", platform: "Returns every product, bundle and default roaming control on your account." },
+      { title: "Store the bundle attributes", you: "Save bundle ID, value and validity. Treat the returned roaming control as a default only — you can override it when provisioning." },
+      { title: "Publish retail plans", you: "Add plan name, roaming control and retail price, then sync the catalogue to your web or app channel." },
+    ],
+    callouts: [
+      { type: "tip", text: "Build a small back-office page that pulls bundles and roaming controls, lets your team add retail price and name, and publishes straight to your storefront." },
+      { type: "must", text: "Bundle ID is the key across all APIs. Use it exactly as returned by the TRVL backend." },
+    ],
+  },
+  {
+    id: "inventory", cat: "pre", title: "Create eSIM inventory ahead of purchase", time: "8 min",
+    summary: "Pre-pull eSIMs from your pool so checkout only needs one fast call.",
+    intro: [
+      "Every eSIM has two lifecycles: the <b>subscription</b> (Assigned → Ready → Active → Suspended → Cooldown) and the <b>eSIM profile</b> (Available → Released → Downloaded → Installed). See <a href='#/reference-page/lifecycle'>Lifecycle</a>.",
+      "Pulling profiles in advance — rather than during checkout — removes the slowest step from the customer's purchase. Run it as a scheduled job.",
+    ],
+    steps: [
+      { title: "Request a profile from the pool", api: "get-esim-profile", mode: "SYNC + ASYNC", you: "Your scheduled job calls the API with a ResponseURL.", platform: "Returns an acknowledgement ID immediately (sync). Keep it to match the async result." },
+      { title: "Receive the profile", mode: "ASYNC", platform: "The ICCID and activation code arrive at your ResponseURL as an <code>RSP:Allocated</code> notification.", result: "Subscription: <b>Assigned</b> · eSIM: <b>Released</b>" },
+      { title: "Stock it", you: "Store the ICCID and activation code in your inventory database. Optionally generate the QR code now." },
+      { title: "Repeat until topped up", you: "Loop until your inventory covers 2–3 days of orders." },
+    ],
+    callouts: [
+      { type: "tip", text: "Keep inventory for at least 2–3 days of your daily order volume. That brings eSIM delivery down to about 6 seconds." },
+      { type: "must", text: "Don't exceed your account's per-second limit when bulk-loading. The default is 2 requests per second." },
+      { type: "must", text: "Set ResponseURLs correctly on every call, or you won't receive the async results." },
+      { type: "info", text: "eSIM stock is loaded by your TRVL account manager according to your agreement." },
+    ],
+  },
+  {
+    id: "provision-esim", cat: "post", title: "Provision an eSIM to an order", time: "12 min", featured: true,
+    summary: "Allocate an eSIM, apply the bundle and deliver a QR code — two ways.",
+    intro: [
+      "Once payment is confirmed and you know the bundle and roaming control, provision the eSIM and hand the QR code to your customer.",
+      "Once the subscription is <b>Ready</b>, it activates automatically on first use inside the roaming zone, or you can <a href='#/reference/activate'>activate it via API</a>.",
+    ],
+    prereq: ["Bundle and roaming control are known.", "Payment has succeeded — don't take an eSIM out of the pool while payment can still fail."],
+    variants: [
+      { name: "Two-step (recommended)", note: "≈6 s with pre-built inventory", steps: [
+        { title: "Take an eSIM from inventory", api: "get-esim-profile", mode: "SYNC + ASYNC", you: "Use an ICCID from your pre-built stock (or pull one now).", result: "Subscription: <b>Assigned</b> · eSIM: <b>Released</b>" },
+        { title: "Apply bundle and roaming control", api: "activation-ready", mode: "SYNC + ASYNC", you: "Send the bundle ID and roaming control for the ICCID.", platform: "Sync: acknowledgement ID — you can confirm the eSIM to your customer. Async: services, APNs and roaming control confirmed once the eSIM is provisioned in the charging backend and eSIM platform.", result: "Subscription: <b>Ready</b> · eSIM: <b>Released</b>" },
+        { title: "Deliver the QR code", api: "qr-code", mode: "SYNC", you: "Request the QR code by ICCID, or render it yourself from the stored activation code.", platform: "Returns a PNG." },
+      ] },
+      { name: "Single step", note: "up to ≈30 s", steps: [
+        { title: "Allocate profile with bundle", api: "allocate-profile", mode: "SYNC + ASYNC", you: "Send the bundle ID (and optional roaming control).", platform: "Sync: acknowledgement ID. Async: <code>RSP:Allocated</code> with ICCID + activation code, then the activation-ready notification. Wait for both.", result: "Subscription: <b>Ready</b> · eSIM: <b>Released</b>" },
+        { title: "Deliver the QR code", api: "qr-code", mode: "SYNC", you: "Request the QR code by ICCID." },
+      ] },
+    ],
+    callouts: [{ type: "tip", text: "Use the two-step flow with pre-purchase inventory. It keeps the slow pool retrieval out of your checkout." }],
+  },
+  {
+    id: "qr-code", cat: "post", title: "Generate or resend a QR code", time: "3 min",
+    summary: "Turn an activation code into a scannable QR, and re-deliver it when lost.",
+    intro: ["Once you have the activation code for an ICCID you can render the QR code yourself, or ask the API for a PNG. Works the same for family plan members."],
+    steps: [
+      { title: "Request the QR code", api: "qr-code", mode: "SYNC", you: "Call with the ICCID.", platform: "Returns <code>image/png</code>." },
+      { title: "Resend when misplaced", you: "Prefer the QR stored in your own database. If you need to regenerate, call the QR endpoint again, or re-fetch the activation code.", api: "profile-codes", mode: "SYNC" },
+    ],
+  },
+  {
+    id: "daily-fup", cat: "plans", title: "Offer daily FUP (unlimited) plans", time: "3 min",
+    summary: "A high-speed allowance that resets every 24 hours.",
+    intro: [
+      "A daily FUP throttled bundle gives a fixed high-speed allowance per day that resets every 24 hours, while the overall validity runs unchanged. Think of it as <b>unlimited data with a daily speed reset</b>.",
+      "Ask your Service Manager to provision daily FUP bundles on your account. Provisioning is otherwise identical to any other bundle. In the catalogue they show <code>fup-mode: daily</code> and their <code>fup-qos</code> profile.",
+    ],
+    steps: [
+      { title: "Find FUP bundles", api: "eligible-products", mode: "SYNC", you: "Look for bundles with <code>fup-mode</code> = <code>daily</code>." },
+      { title: "Provision as usual", api: "activation-ready", mode: "SYNC + ASYNC", you: "Use the standard provisioning flow." },
+      { title: "Read the daily balance", api: "query-bundle", mode: "SYNC", you: "Balance recharges at the start of each 24-hour window; it reads 0 once throttled until the next window's first session." },
+    ],
+    callouts: [{ type: "must", text: "Throttled bundles can't be used with product stacking or in a shared wallet." }],
+  },
+  {
+    id: "family-plan", cat: "plans", title: "Family plans (shared wallet)", time: "12 min", featured: true,
+    summary: "Up to five eSIMs sharing one wallet, one roaming control and one bundle.",
+    intro: [
+      "A family plan lets several subscriptions share the same wallet, roaming control and bundle. All members have equal rights: add or remove members, top up, change the roaming bundle, query members.",
+    ],
+    table: { head: ["Action", "Allowed states", "Not allowed"], rows: [
+      ["Create family plan (creator SIM)", "Ready, Active", "Assigned"],
+      ["Add subscription", "Assigned, Ready, Active, Suspended", "Terminated, Cooldown"],
+      ["Remove subscription", "Must be a member", "—"],
+    ] },
+    rules: [
+      "Adding a member resets its balance and it adopts the plan's roaming profile.",
+      "Removing a member sets its balance to zero; it reverts to individual behaviour.",
+      "First use by <b>any</b> member activates every member.",
+      "Changing the roaming bundle applies to all members.",
+      "Expiry and warning notifications go to all members.",
+    ],
+    variants: [
+      { name: "Create a plan", steps: [
+        { title: "Provision the creator eSIM", api: "activation-ready", mode: "SYNC + ASYNC", you: "Allocate an eSIM and apply a bundle exactly as for a single order.", result: "Creator must be <b>Ready</b> or <b>Active</b>" },
+        { title: "Pull a second eSIM", api: "get-esim-profile", mode: "SYNC + ASYNC", you: "Just allocate it — no need to make it activation-ready." },
+        { title: "Add it to the wallet", api: "wallet-add", mode: "SYNC + ASYNC", you: "Creator ICCID in the URL, new member in the body.", platform: "Async result lists all current members." },
+      ] },
+      { name: "Add a member", steps: [
+        { title: "Pull a new eSIM", api: "get-esim-profile", mode: "SYNC + ASYNC", you: "No need to make it activation-ready." },
+        { title: "Add it", api: "wallet-add", mode: "SYNC + ASYNC", you: "Any existing member's ICCID in the URL; the new ICCID in the body." },
+      ] },
+      { name: "Remove / close", steps: [
+        { title: "Remove a member", api: "wallet-remove", mode: "SYNC + ASYNC", you: "The member to remove goes in the URL.", result: "Member keeps its state, has <b>no bundle or balance</b>" },
+        { title: "Close the plan", you: "Remove every member one by one." },
+      ] },
+      { name: "Query", steps: [{ title: "List members", api: "wallet-query", mode: "SYNC", you: "Use any member's identifier." }] },
+    ],
+    callouts: [
+      { type: "info", text: "A new member immediately takes on the group's status: if the creator is Active, the new member becomes Active too. Adding an Active SIM to a Ready plan activates the whole plan." },
+      { type: "must", text: "A removed member has no data until you provision a new bundle on it." },
+    ],
+  },
+  {
+    id: "stacking", cat: "plans", title: "Product stacking (multi-zone)", time: "10 min", featured: true,
+    summary: "Up to three bundles from different zones on one eSIM, picked automatically by location.",
+    intro: [
+      "Product stacking lets one Travel eSIM hold up to <b>three active non-throttled bundles</b> from different roaming zones. Each bundle activates on first use in its zone and is selected automatically by the user's location — no switching.",
+      "Travellers can pre-buy multi-country trips without losing unused data; balance, validity and usage are tracked per zone.",
+    ],
+    rules: [
+      "Rejected if 3 product bundles are already stacked.",
+      "Rejected if a throttled bundle is added on top of a non-expired non-throttled one, or vice versa.",
+      "Rejected if an add-on has no non-expired, non-throttled bundle with the same roaming control.",
+      "Rejected if the bundle or roaming control isn't available for the eSIM.",
+    ],
+    variants: [
+      { name: "Add a stack", steps: [
+        { title: "Provision the first bundle", api: "activation-ready", mode: "SYNC + ASYNC", you: "Standard provisioning.", result: "eSIM must be <b>Ready</b> or <b>Active</b>" },
+        { title: "Stack another zone", api: "provision-bundle", mode: "SYNC + ASYNC", you: "Send a bundle with a different roaming control. Repeat for up to three." },
+      ] },
+      { name: "Top up a stacked bundle", steps: [
+        { title: "Provision the same bundle + zone", api: "provision-bundle", mode: "SYNC + ASYNC", you: "Use exactly the same bundle and roaming control as the one to top up.", platform: "Data accumulates; the bundle keeps one validity — the longest wins." },
+      ] },
+      { name: "Read balances", steps: [
+        { title: "Query per-bundle balances", api: "query-bundle", mode: "SYNC", platform: "One entry per bundle: balance, expiry, expired/depleted flags and roaming control." },
+      ] },
+    ],
+    example: { title: "Top-up example", lines: ["eSIM has France 10GB / 5 days — 4 GB and 2 days left.", "Provision France 10GB / 5 days again.", "Result: <b>14 GB</b> (10 + 4), validity <b>5 days</b> (5 &gt; 2)."] },
+    callouts: [
+      { type: "info", text: "If the France bundle is already active, the top-up applies immediately. If not, the combined balance activates on first use in France." },
+      { type: "info", text: "<b>With a family plan</b> the stack lives at wallet level. A member in France uses the France bundle while another in Thailand uses the Global bundle — both active and tracked independently." },
+    ],
+  },
+  {
+    id: "general-cash", cat: "plans", title: "General cash wallet", time: "6 min",
+    summary: "A prepaid monetary balance that pays for eligible usage, managed with the bundle APIs.",
+    intro: [
+      "General Cash is a prepaid monetary balance used to charge eligible data usage. It's a bundle like any other — no separate API — identified in the catalogue by <code>usageType</code> and <code>uom: Cents</code>. Its value is in cents.",
+      "Cash is compatible with stacking: a subscription or shared wallet can hold up to three non-throttled data bundles <b>plus</b> one cash wallet. Roaming control is ignored for cash; it's consumed at your price-book rate for the destination.",
+    ],
+    table: { head: ["Scenario", "Use"], rows: [
+      ["Cash as the first bundle on an existing eSIM", "<a href='#/reference/activation-ready'>Set Thing activation-ready</a>"],
+      ["Allocate a new eSIM directly with cash", "<a href='#/reference/allocate-profile'>Allocate profile by bundle ID</a>"],
+      ["Add cash to an existing subscription or wallet", "<a href='#/reference/provision-bundle'>Provision roaming control and bundle</a>"],
+      ["Replace the whole configuration with cash", "<a href='#/reference/change-roaming-bundle'>Change roaming control and bundle</a>"],
+    ] },
+    steps: [
+      { title: "Read the cash balance", api: "query-bundle", mode: "SYNC", you: "Pass <code>bundleType=cash</code> — the default is data.", platform: "Returns <code>bundleType: Cash</code>, <code>uom: Cents</code>." },
+    ],
+    callouts: [
+      { type: "must", text: "Provisioning cash via Change roaming control and bundle <b>replaces</b> existing Data, Cash, SMS and Voice bundles and loses their balances. Never use it as a top-up." },
+      { type: "info", text: "In a shared wallet, cash joins the group's pool. Query it with any member's identifier and <code>bundleType=cash</code>." },
+    ],
+  },
+  {
+    id: "balance", cat: "ops", title: "Check balance and validity", time: "4 min",
+    summary: "The most-used customer feature: how much data is left, and until when.",
+    steps: [
+      { title: "Query the bundle", api: "query-bundle", mode: "SYNC", you: "Call when the customer opens their balance page.", platform: "Balance, expiry date and expired/depleted flags. All bundles in a stack; the shared balance for a family plan." },
+    ],
+    callouts: [
+      { type: "must", text: "Limited to 1 request per minute per bundle. Repeating it more often doesn't give fresher data." },
+      { type: "tip", text: "Use the activation notification to track expiry and trigger customer messages. Hourly CDRs can be provided for offline usage reporting." },
+    ],
+  },
+  {
+    id: "top-up", cat: "ops", title: "Top up a customer", time: "6 min",
+    summary: "Add data on top of the current plan — and understand how validity combines.",
+    rules: [
+      "<b>Data</b> = sum of the remaining balance and the new bundle.",
+      "<b>Validity</b> = the longest of the bundles. e.g. 10GB/10 days + 20GB/20 days = 30GB/20 days.",
+      "Only the <b>remaining</b> balance of the previous bundle carries forward.",
+      "The 90-day subscription validity that starts on first activation can't be extended by a top-up. A 5-day top-up with 2 days of subscription validity left lasts 2 days — avoid this or make it clear to the customer.",
+    ],
+    steps: [
+      { title: "Provision the top-up", api: "provision-bundle", mode: "SYNC + ASYNC", you: "Send the top-up bundle ID.", platform: "Sync: acknowledgement ID. Async: confirmation once the charging system is updated." },
+      { title: "Show the new balance", api: "query-bundle", mode: "SYNC", you: "Display updated balance and validity." },
+      { title: "Audit history (optional)", api: "topup-history", mode: "SYNC", you: "Up to 90 days of provisioned bundles." },
+    ],
+    callouts: [{ type: "info", text: "Works the same for family plans. For a stacked eSIM, see <a href='#/guides/stacking'>Product stacking</a> to top up a specific zone." }],
+  },
+  {
+    id: "change-bundle", cat: "ops", title: "Change bundle or roaming control", time: "4 min",
+    summary: "Swap a customer onto a different plan on the same eSIM.",
+    steps: [
+      { title: "Request the change", api: "change-roaming-bundle", mode: "SYNC + ASYNC", you: "Send the new bundle ID and roaming control.", platform: "Sync: acknowledgement. Async: confirmation, with a warning if the product changed." },
+    ],
+    callouts: [
+      { type: "must", text: "This overwrites the previous bundle and its remaining balance." },
+      { type: "info", text: "The new bundle and roaming control must already be enabled on your account by your Service Manager. Works the same for family plans (applies to all members)." },
+    ],
+  },
+  {
+    id: "scheduled-activation", cat: "ops", title: "Schedule a bundle activation", time: "3 min",
+    summary: "Start the plan on the customer's chosen date.",
+    intro: ["Scheduling isn't built in, but you can do it on your side."],
+    steps: [
+      { title: "Capture the start time", you: "Ask the end-customer when the plan should start." },
+      { title: "Schedule a job", you: "Create a scheduler entry for that time." },
+      { title: "Activate at the scheduled time", api: "activate", mode: "SYNC + ASYNC", platform: "Activates the ICCID and confirms asynchronously." },
+    ],
+  },
+  {
+    id: "monitoring", cat: "ops", title: "Monitor eSIM status", time: "8 min",
+    summary: "Use notifications to see installs, activations, network attach and low balance.",
+    intro: ["The platform pushes notifications for bundle events (expiry, low balance, depletion) and end-customer actions (download, install, activation, country attach). Register your endpoint first — a test notification is sent to confirm it."],
+    steps: [
+      { title: "Register your webhook", api: "set-urls", mode: "SYNC", you: "Send your HTTPS URL.", platform: "Sends a test notification; answer it with 2xx to save the configuration." },
+    ],
+    table: { head: ["Scenario", "What to check", "Meaning"], rows: [
+      ["eSIM installed", "<code>RSP:INSTALLED</code> · cause <i>installation</i>", "First time: first install. Again: removed and reinstalled, or changed device."],
+      ["eSIM removed", "<code>RSP:RELEASED</code> · cause <i>profile deleted</i>", "Customer deleted it; it's back in Released and can be installed again."],
+      ["eSIM enabled / disabled", "<code>RSP:INSTALLED</code> · cause <i>profile enabled</i> / <i>disabled</i>", "Useful when a customer says the eSIM isn't working."],
+      ["eSIM downloaded", "<code>RSP:DOWNLOADED</code>", "Device downloaded the profile; installation still pending."],
+      ["Activated on first use", "<code>Thing activated</code>", "Sent once, on first-use activation."],
+      ["Network attached", "<code>Country Attach Notification - SIM changes Country</code>", "First attach, or each move to a different country. Includes MCC-MNC."],
+      ["Low balance", "<code>BundleLowUsage</code>", "Triggered at 200 MB. Prompt a top-up or auto top-up."],
+      ["Bundle depleted", "<code>BundleDepletion</code>", "No data even if validity remains."],
+      ["Validity ending", "<code>BundleValidityExpiryWarning</code>", "Unused data expires at end of validity."],
+    ] },
+    callouts: [{ type: "tip", text: "If a customer reports no connectivity, check the latest RSP and attach notifications, then try <a href='#/reference/refresh'>Refresh Thing</a>." }],
+  },
+  {
+    id: "suspend-terminate", cat: "ops", title: "Suspend or terminate an eSIM", time: "5 min",
+    summary: "Freeze an eSIM temporarily, or decommission it for a refund or fraud.",
+    intro: ["These flows assume the eSIM is already <b>Ready</b> (has a bundle). If it isn't, there's no need to suspend or terminate — just allocate a new bundle."],
+    variants: [
+      { name: "Suspend & resume", steps: [
+        { title: "Suspend", api: "suspend", mode: "SYNC + ASYNC", platform: "Async confirmation once suspended." },
+        { title: "Resume", api: "resume", mode: "SYNC + ASYNC", platform: "Async confirmation once resumed." },
+      ] },
+      { name: "Terminate permanently", steps: [
+        { title: "Move to cooldown", api: "cooldown", mode: "SYNC + ASYNC", platform: "Async confirmation — ready for termination.", result: "Subscription: <b>Cooldown</b>" },
+        { title: "Terminate", api: "terminate", mode: "SYNC + ASYNC", platform: "Removes all resources; async confirmation.", result: "Subscription: <b>Terminated</b>" },
+      ] },
+    ],
+    callouts: [{ type: "must", text: "Termination is permanent — a terminated eSIM can never be activated again. Recommended only for full refunds after purchase." }],
+  },
+];
+
+/* ================= helpers ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const strip = (h) => String(h).replace(/<[^>]+>/g, "");
+const EPMAP = Object.fromEntries(ENDPOINTS.map((e) => [e.id, e]));
+const GMAP = Object.fromEntries(GUIDES.map((g) => [g.id, g]));
+const ALL_STATES = ["Assigned", "Activation-Ready", "Active", "Suspended", "Cooldown", "Terminated"];
+
+function hl(v) {
+  const json = typeof v === "string" ? v : JSON.stringify(v, null, 2);
+  if (typeof v === "string" && v.startsWith("<")) return `<span class="j-p">${esc(v)}</span>`;
+  return esc(json).replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g, (m, str, colon, bool, num) => {
+    if (str) return colon ? `<span class="j-k">${str}</span>${colon}` : `<span class="j-s">${str}</span>`;
+    if (bool) return `<span class="j-b">${bool}</span>`;
+    if (num) return `<span class="j-n">${num}</span>`;
+    return m;
+  });
+}
+const PATH_EX = { idType: "iccids", idValue: EX.iccid, iccid: EX.iccid, bundleId: EX.bundle, apn: "internet.apnconnect.com", service: "sms-mt", maxHistoryInDays: "30" };
+function fillPath(e) {
+  let p = e.path.replace(/\{(\w+)\}/g, (_, k) => PATH_EX[k] || k);
+  if (e.query && e.query.length) p += "?" + e.query[0][0] + "=" + (e.query[0][0] === "bundleType" ? "data" : "data");
+  return BASE_URL + p;
+}
+const pathHtml = (p) => esc(p).replace(/\{(\w+)\}/g, "<em>{$1}</em>");
+const methodBadge = (m) => `<span class="m ${m}">${m === "DELETE" ? "DEL" : m}</span>`;
+
+function snippets(e) {
+  const url = fillPath(e);
+  const hasBody = e.body !== undefined && e.method !== "GET";
+  const body = hasBody ? JSON.stringify(e.body, null, 2) : null;
+  const asy = e.isAsync;
+  const curl = [`<span class="c-cmd">curl</span> <span class="c-flag">-X</span> ${e.method} <span class="c-str">"${esc(url)}"</span>`,
+    `  <span class="c-flag">-H</span> <span class="c-str">"Authorization: Bearer $TRVL_TOKEN"</span>`]
+    .concat(asy ? [`  <span class="c-flag">-H</span> <span class="c-str">"ResponseURLs: https://hooks.example.com/trvl/async"</span>`] : [])
+    .concat(hasBody ? [`  <span class="c-flag">-H</span> <span class="c-str">"Content-Type: application/json"</span>`, `  <span class="c-flag">-d</span> <span class="c-str">'${esc(body).replace(/\n/g, "\n  ")}'</span>`] : [])
+    .join(" \\\n");
+  const hdrs = [`    Authorization: \`Bearer \${process.env.TRVL_TOKEN}\`,`].concat(asy ? [`    ResponseURLs: "https://hooks.example.com/trvl/async",`] : []).concat(hasBody ? [`    "Content-Type": "application/json",`] : []);
+  const node = `<span class="c-com">// Node.js 18+</span>\nconst res = await fetch(\n  <span class="c-str">"${esc(url)}"</span>,\n  {\n    method: <span class="c-str">"${e.method}"</span>,\n    headers: {\n  ${hdrs.join("\n  ")}\n    },${hasBody ? `\n    body: JSON.stringify(${esc(body).replace(/\n/g, "\n    ")}),` : ""}\n  }\n);\n${e.sync && e.sync.contentType ? "const png = Buffer.from(await res.arrayBuffer());" : "const data = await res.json();"}`;
+  const pyH = [`"Authorization": f"Bearer {os.environ['TRVL_TOKEN']}"`].concat(asy ? [`"ResponseURLs": "https://hooks.example.com/trvl/async"`] : []);
+  const py = `<span class="c-com"># pip install requests</span>\nimport os, requests\n\nres = requests.${e.method.toLowerCase()}(\n    <span class="c-str">"${esc(url)}"</span>,\n    headers={${pyH.join(",\n             ")}},${hasBody ? `\n    json=${esc(body).replace(/true/g, "True").replace(/false/g, "False").replace(/null/g, "None").replace(/\n/g, "\n    ")},` : ""}\n)\n${e.sync && e.sync.contentType ? "open('qr.png', 'wb').write(res.content)" : "print(res.status_code, res.json())"}`;
+  return { cURL: curl, "Node.js": node, Python: py };
+}
+
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1600); }
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-copy]");
+  if (b) {
+    const src = b.dataset.copy === "url" ? b.dataset.text : (b.closest(".cbox").querySelector("pre:not([hidden])") || {}).innerText;
+    navigator.clipboard?.writeText(src || "").then(() => toast("Copied to clipboard"), () => toast("Copy not available here"));
+  }
+  const t = ev.target.closest(".tabs button");
+  if (t) {
+    const box = t.closest(".cbox");
+    box.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === t));
+    box.querySelectorAll("pre").forEach((p) => (p.hidden = p.dataset.tab !== t.dataset.tab));
+    if (t.dataset.lang) { localStorage && tryStore("lang", t.dataset.lang); }
+  }
+  const v = ev.target.closest(".vtabs button");
+  if (v) {
+    const wrap = v.closest(".variants");
+    wrap.querySelectorAll(".vtabs button").forEach((x) => x.classList.toggle("on", x === v));
+    wrap.querySelectorAll(".flow").forEach((f) => (f.hidden = f.dataset.v !== v.dataset.v));
+  }
+  if (ev.target.closest("[data-search]")) openSearch();
+  if (ev.target.closest(".menu-btn")) document.body.classList.toggle("side-open");
+  else if (!ev.target.closest(".side")) document.body.classList.remove("side-open");
+});
+function tryStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function tryGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+function cbox(title, tabs, opts = {}) {
+  const keys = Object.keys(tabs);
+  const pref = tryGet("lang");
+  const active = opts.lang && keys.includes(pref) ? pref : keys[0];
+  return `<div class="cbox"><div class="cbox-h"><span class="ttl">${title}</span>${keys.length > 1 ? `<div class="tabs">${keys.map((k) => `<button data-tab="${k}" ${opts.lang ? `data-lang="${k}"` : ""} class="${k === active ? "on" : ""}">${k}</button>`).join("")}</div>` : `<span style="margin-left:auto"></span>`}<button class="cp" data-copy="1">Copy</button></div>${keys.map((k) => `<pre data-tab="${k}" ${k === active ? "" : "hidden"}>${tabs[k]}</pre>`).join("")}${opts.note ? `<div class="note">${opts.note}</div>` : ""}</div>`;
+}
+const callout = (c) => { const m = { must: ["!", "Mandatory to note"], tip: ["✓", "Recommendation"], info: ["i", "Good to know"] }[c.type]; return `<div class="callout ${c.type}"><span class="ic">${m[0]}</span><div><b class="lbl">${m[1]}</b><p>${c.text}</p></div></div>`; };
+const table = (t) => `<table class="tbl"><thead><tr>${t.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+/* ================= sidebars ================= */
+const REF_PAGES = [
+  ["introduction", "Introduction"], ["authentication", "Authentication"], ["async", "Sync & async model"], ["identifiers", "Identifiers"],
+  ["lifecycle", "Lifecycle & states"], ["rate-limits", "Rate limits"], ["errors", "Errors"], ["notifications", "Notifications"],
+  ["rsp-states", "eSIM RSP states"], ["versioning", "Versioning & changelog"], ["glossary", "Glossary"],
+];
+function refSide(active) {
+  let h = `<h5>Explore the API</h5>` + REF_PAGES.map(([id, n]) => `<a href="#/reference-page/${id}" class="${active === "p:" + id ? "on" : ""}">${n}</a>`).join("");
+  GROUPS.forEach((g) => {
+    h += `<h5>${g.name}</h5>` + ENDPOINTS.filter((e) => e.group === g.id).map((e) => `<a href="#/reference/${e.id}" class="${active === e.id ? "on" : ""} ${e.deprecated ? "dep" : ""}">${methodBadge(e.method)}<span>${e.title}</span></a>`).join("");
+  });
+  return h;
+}
+function guideSide(active) {
+  let h = `<h5>Guides</h5><a href="#/guides" class="${active === "" ? "on" : ""}">All use cases</a><a href="#/guides/quickstart" class="${active === "quickstart" ? "on" : ""}">Quickstart</a>`;
+  GUIDE_CATS.forEach((c) => { h += `<h5>${c.name}</h5>` + GUIDES.filter((g) => g.cat === c.id).map((g) => `<a href="#/guides/${g.id}" class="${active === g.id ? "on" : ""}">${g.title}</a>`).join(""); });
+  return h;
+}
+const docs = (side, body) => `<div class="docs"><aside class="side">${side}</aside><main class="main"><div class="page">${body}</div>${footer()}</main></div>`;
+
+/* ================= home ================= */
+function home() {
+  const flow = `<span class="c-com"># 1 · Pull an eSIM into inventory</span>
+<span class="c-cmd">POST</span> /things/consumer-profile/release
+<span class="j-p">← 200</span> { <span class="j-k">"acknowledgementId"</span>: <span class="j-s">"c7d5bb4a…"</span> }
+<span class="j-p">⇢ webhook</span> <span class="j-s">RSP:Allocated</span> · iccid · activationCode
+
+<span class="c-com"># 2 · Customer pays → apply the bundle</span>
+<span class="c-cmd">PATCH</span> /things/iccids/8931…678/ready
+       { <span class="j-k">"bundleID"</span>: <span class="j-s">"EU_10GB_7D"</span> }
+<span class="j-p">⇢ webhook</span> <span class="j-s">thing activation-ready</span>
+
+<span class="c-com"># 3 · Hand over the QR code</span>
+<span class="c-cmd">GET</span>  /things/consumer-profile-codes/iccids/8931…678/qrcode
+<span class="j-p">← 200</span> image/png   <span class="c-com"># ≈6 s end-to-end</span>`;
+  const feat = GUIDES.filter((g) => g.featured);
+  return `
+  <section class="hero"><div class="hero-in"><div>
+    <div class="eyebrow">TRVL eSIM API</div>
+    <h1><span class="o">Build</span><br>connected<br><span class="r">travel</span></h1>
+    <p class="lede">One REST API to stock, sell, top up and manage prepaid travel eSIMs — with step-by-step guides for every use case.</p>
+    <div class="ctas"><a class="btn btn-red" href="#/guides/quickstart">Start building</a><a class="btn btn-ghost" href="#/reference-page/introduction">API reference</a></div>
+  </div><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>sell-an-esim.http</span></div><pre>${flow}</pre></div></div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>${ENDPOINTS.filter((e) => !e.deprecated && !e.webhook).length}</b><span>REST endpoints</span></div>
+      <div class="stat"><b>${GUIDES.length}</b><span>Use-case guides</span></div>
+      <div class="stat"><b>${NOTIFS.general.length + NOTIFS.prepaid.length + NOTIFS.rsp.length}</b><span>Webhook event types</span></div>
+      <div class="stat"><b>~6s</b><span>eSIM delivery with inventory</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec soft"><div class="wrap">
+    <div class="sec-h"><div><h2>Start with a <b>use case</b></h2><p>Guides combine the APIs into complete flows — from catalogue to QR code to refund.</p></div><a class="btn btn-line btn-sm" href="#/guides">All guides</a></div>
+    <div class="cards four">${GUIDE_CATS.map((c) => `<a class="card" href="#/guides#${c.id}"><span class="k">${GUIDES.filter((g) => g.cat === c.id).length} guides</span><h3>${c.name}</h3><p>${c.desc}</p><span class="more">Explore</span></a>`).join("")}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap split">
+    <div><div class="eyebrow" style="color:var(--red)">Quickstart</div><h2 style="font-size:40px;font-weight:300">Sell your first eSIM in <b>four calls</b></h2>
+      <ol class="steps-mini" style="margin-top:30px">
+        <li><b>Register your webhook</b><span>All async results arrive at one HTTPS endpoint.</span></li>
+        <li><b>Load your catalogue</b><span>Bundles, validity and roaming controls for your account.</span></li>
+        <li><b>Stock eSIMs</b><span>Pre-pull profiles so checkout is instant.</span></li>
+        <li><b>Provision and deliver</b><span>Apply the bundle, return the QR code.</span></li>
+      </ol><a class="btn btn-red" href="#/guides/quickstart">Open the quickstart</a></div>
+    <div class="cards" style="grid-template-columns:1fr">${feat.map((g) => `<a class="card" style="min-height:0" href="#/guides/${g.id}"><span class="k">${GUIDE_CATS.find((c) => c.id === g.cat).name} · ${g.time}</span><h3>${g.title}</h3><p>${g.summary}</p></a>`).join("")}</div>
+  </div></section>
+
+  <section class="sec soft"><div class="wrap">
+    <div class="sec-h"><div><h2>Explore the <b>API</b></h2><p>Every endpoint with parameters, request samples in cURL, Node.js and Python, and both the sync response and the async webhook.</p></div><a class="btn btn-line btn-sm" href="#/reference-page/introduction">Reference</a></div>
+    <div class="cards">${GROUPS.map((g) => { const eps = ENDPOINTS.filter((e) => e.group === g.id && !e.deprecated); return `<a class="card" href="#/reference/${eps[0].id}"><span class="k">${eps.length} endpoint${eps.length > 1 ? "s" : ""}</span><h3>${g.name}</h3><p>${g.desc}</p><div class="pill-row">${[...new Set(eps.map((e) => e.method))].map(methodBadge).join("")}</div></a>`; }).join("")}</div>
+  </div></section>
+
+  <section class="band"><div class="wrap"><div><h2>Need <b>access</b> or a hand?</h2><p>Your TRVL account manager issues API tokens, enables bundles and roaming controls, and loads eSIM stock.</p></div><a class="btn btn-red" href="#/reference-page/authentication">Get API access</a></div></section>
+  ${footer()}`;
+}
+
+function footer() {
+  return `<footer class="ftr"><div class="wrap">
+    <div><div class="brand" style="margin-bottom:14px"><b class="wm">TRVL<span>.</span></b></div><p style="margin:0;max-width:320px">Developer documentation for the TRVL eSIM API.</p></div>
+    <div><h6>Build</h6><a href="#/guides/quickstart">Quickstart</a><a href="#/guides">Use-case guides</a><a href="#/reference-page/introduction">API reference</a></div>
+    <div><h6>Reference</h6><a href="#/reference-page/errors">Error codes</a><a href="#/reference-page/notifications">Notifications</a><a href="#/reference-page/lifecycle">Lifecycle</a></div>
+    <div><h6>Support</h6><a href="#/reference-page/authentication">Request access</a><a href="#/reference-page/versioning">Changelog</a><a href="#/reference-page/glossary">Glossary</a></div>
+    <div class="legal"><span>API reference EN.1.46 · Usage guide v2.0</span><span>Example values on this site are illustrative.</span></div>
+  </div></footer>`;
+}
+
+/* ================= endpoint page ================= */
+function paramRows(rows) {
+  return `<table class="params"><tbody>${rows.map(([n, t, r, d]) => `<tr><td><span class="n">${esc(n)}</span>${t ? `<span class="t">${t}</span>` : ""}<span class="r ${r}">${r}</span></td><td>${d}</td></tr>`).join("")}</tbody></table>`;
+}
+function endpointPage(e) {
+  const g = GROUPS.find((x) => x.id === e.group);
+  const tags = [e.isAsync ? `<span class="tag async">Async · webhook result</span>` : `<span class="tag sync">Synchronous</span>`]
+    .concat(e.scope.map((s) => `<span class="tag">${s}</span>`))
+    .concat(e.badge ? [`<span class="tag red">${e.badge}</span>`] : [])
+    .concat(e.deprecated ? [`<span class="tag dep">Deprecated</span>`] : [])
+    .concat(e.rate ? [`<span class="tag dark">Limit: ${e.rate}</span>`] : []);
+  const url = e.webhook ? e.path : BASE_URL + e.path;
+  let left = `<div class="ep-head"><div class="crumbs"><a href="#/reference-page/introduction">API reference</a>/<span>${g.name}</span></div>
+    <h1>${e.title}</h1><p class="sub">${e.summary}</p><div class="tags">${tags.join("")}</div>
+    <div class="urlbar">${methodBadge(e.method)}<span class="p">${e.webhook ? "" : `<span class="base">${BASE_URL}</span>`}${pathHtml(e.path)}</span><button class="cp" data-copy="url" data-text="${esc(url)}">Copy</button></div></div>
+    <div class="prose">${e.desc.map((p) => `<p>${p}</p>`).join("")}</div>`;
+  if (e.deprecated) left += callout({ type: "must", text: "This endpoint is deprecated and kept for existing integrations only." });
+  if (e.danger) left += callout({ type: "must", text: e.id === "terminate" ? "Irreversible. The Thing can't be reactivated." : "Remaining balances on replaced bundles are lost." });
+  if (e.rules) left += `<div class="blk"><h3>Validation rules</h3><ul class="rules">${e.rules.map((r) => `<li>${r}</li>`).join("")}</ul></div>`;
+  if (e.headers && e.headers.length) left += `<div class="blk"><h3>Headers</h3>${paramRows(e.headers.map(([n, r, d]) => [n, "", r, d]))}</div>`;
+  if (e.pathParams && e.pathParams.length) left += `<div class="blk"><h3>Path parameters</h3>${paramRows(e.pathParams)}</div>`;
+  if (e.query) left += `<div class="blk"><h3>Query parameters</h3>${paramRows(e.query)}</div>`;
+  if (e.bodyFields && !e.webhook) left += `<div class="blk"><h3>Request body <span style="text-transform:none;letter-spacing:0;font-weight:400">· application/json</span></h3>${paramRows(e.bodyFields)}</div>`;
+  if (e.states) left += `<div class="blk"><h3>Allowed subscription states (prepaid)</h3><div class="states">${ALL_STATES.map((s) => `<span class="state ${e.states.includes(s) ? "ok" : ""}">${e.states.includes(s) ? "✓ " : ""}${s}</span>`).join("")}</div></div>`;
+  if (e.rsp) left += `<div class="blk"><h3>Allowed eSIM RSP states</h3><div class="states">${["Available", "Released", "Downloaded", "Installed", "Error", "Unavailable"].map((s) => `<span class="state ${e.rsp.includes(s) ? "ok" : ""}">${e.rsp.includes(s) ? "✓ " : ""}${s}</span>`).join("")}</div></div>`;
+  if (e.errors || e.related) {
+    const codes = (e.errors || e.related).split(/,\s*/);
+    left += `<div class="blk"><h3>${e.errors ? "Error codes" : "Related error codes"}</h3><div class="codes">${codes.map((c) => `<a href="#/reference-page/errors/${c}" title="${esc((ERROR_CODES.find((x) => x[0] === c) || ["", "", ""])[2])}">${c}</a>`).join("")}</div><p style="font-size:14px;color:var(--ink-3);margin:10px 0 0">Errors use the <a href="#/reference-page/errors">error-details structure</a>. Sync errors return HTTP 400 or 500.</p></div>`;
+  }
+  if (e.guides) left += `<div class="blk"><h3>Used in guides</h3><div class="related">${e.guides.map((id) => `<a href="#/guides/${id}">${GMAP[id].title}<span>${GMAP[id].time} →</span></a>`).join("")}</div></div>`;
+
+  let right = "";
+  if (e.webhook) {
+    right += cbox(`<span class="st">POST</span>${e.bodyLabel}`, { JSON: hl(e.body) });
+  } else right += cbox("Request", snippets(e), { lang: true });
+  right += cbox(`<span class="st">${(e.sync.status || "").split(" ")[0]}</span>${e.webhook ? "Expected response" : "Response"}${e.sync.contentType ? " · " + e.sync.contentType : ""}`, { JSON: hl(e.sync.body) });
+  (e.extraSync || []).forEach((x) => (right += cbox(x.title, { JSON: hl(x.body) })));
+  if (e.asyncBody) right += cbox(e.asyncTitle || "Async notification → your ResponseURL", { JSON: hl(e.asyncBody) }, { note: e.asyncNote });
+  (e.extraAsync || []).forEach((x) => (right += cbox(x.title, { JSON: hl(x.body) })));
+  if (!e.isAsync && !e.webhook && e.method !== "GET" && !e.asyncBody) {}
+  return docs(refSide(e.id), `<div class="ep"><div>${left}</div><div class="codecol">${right}</div></div>`);
+}
+
+/* ================= reference pages ================= */
+function lcDiagram() {
+  return `<div class="lc"><div class="s">Assigned<small>eSIM in your stock</small></div><div class="a"></div><div class="s">Ready<small>bundle applied · 365 d</small></div><div class="a"></div><div class="s hot">Active<small>first use · 90 d</small></div><div class="a"></div><div class="s">Suspended<small>via API</small></div><div class="a"></div><div class="s">Cooldown<small>expired or via API</small></div><div class="a"></div><div class="s end">Terminated<small>irreversible</small></div></div>`;
+}
+function refPage(id, sub) {
+  const P = {
+    introduction: () => `<h1>API reference</h1><p class="sub">A RESTful JSON API to manage the ‘Thing’ — the subscription bound to an eSIM — together with its bundles, roaming controls, lifecycle and notifications.</p>
+      <div class="prose"><h2>Base URL</h2><p>All paths in this reference are relative to the production endpoint:</p></div>
+      <div class="urlbar" style="max-width:760px"><span class="m GET" style="background:var(--ink)">BASE</span><span class="p">${BASE_URL}</span><button class="cp" data-copy="url" data-text="${BASE_URL}">Copy</button></div>
+      <div class="prose"><h2>What you can build</h2><ul><li><b>Inventory</b> — pull eSIM profiles from your pool ahead of demand.</li><li><b>Provisioning</b> — apply bundles and roaming controls, deliver QR codes.</li><li><b>Plans</b> — family plans, multi-zone product stacking, cash wallets, daily FUP.</li><li><b>Lifecycle</b> — activate, suspend, resume, cooldown and terminate.</li><li><b>Monitoring</b> — balances, history, and push notifications for every event.</li></ul>
+      <h2>Conventions</h2><ul><li>Requests and responses are JSON (<code>application/json</code>), except the QR code endpoint which returns <code>image/png</code>.</li><li>Most write operations are <a href="#/reference-page/async">asynchronous</a>: you get an acknowledgement immediately and the result at your ResponseURL.</li><li>Things are addressed by <code>{idType}/{idValue}</code> — see <a href="#/reference-page/identifiers">Identifiers</a>.</li><li>Parameters are <b>required</b> unless marked <b>optional</b> or <b>conditional</b> (required in given circumstances).</li></ul>
+      <h2>Next steps</h2></div><div class="cards" style="max-width:980px">${[["guides/quickstart", "Quickstart", "Sell your first eSIM end-to-end."], ["reference-page/authentication", "Authentication", "Get a token and call the API."], ["reference-page/lifecycle", "Lifecycle", "States and what each call can do in them."]].map(([h, t, d]) => `<a class="card" style="min-height:0" href="#/${h}"><h3>${t}</h3><p>${d}</p><span class="more">Read</span></a>`).join("")}</div>`,
+    authentication: () => `<h1>Authentication</h1><p class="sub">Every request carries a bearer token issued during onboarding.</p><div class="prose">
+      <p>Your account must be approved for API access. During onboarding we issue an access token that grants all functionality approved for your account. Available calls depend on your product offering and agreement.</p>
+      <h2>Sending the token</h2><p>Pass it in the <code>Authorization</code> header on every request:</p></div>
+      <div style="max-width:760px">${cbox("Example", { cURL: `<span class="c-cmd">curl</span> <span class="c-str">"${BASE_URL}/account/products"</span> \\\n  <span class="c-flag">-H</span> <span class="c-str">"Authorization: Bearer $TRVL_TOKEN"</span>` })}</div>
+      <div class="prose">${callout({ type: "must", text: "Keep the token server-side. Never ship it in a mobile app or browser code — anyone holding it can act on your whole account." })}
+      ${callout({ type: "info", text: "A token only works for Things on the platform that issued it; otherwise you'll get error <code>4087</code>." })}
+      <h2>Getting access</h2><p>Contact your TRVL account manager to request a token, enable bundles and roaming controls on your account, and agree your eSIM stock level.</p></div>`,
+    async: () => `<h1>Sync &amp; async model</h1><p class="sub">Write operations are acknowledged immediately and completed in the background.</p><div class="prose">
+      <h2>How it works</h2><ol><li>You send the request with a <code>ResponseURLs</code> header.</li><li>The API validates it and replies straight away (<code>200</code>/<code>202</code>) with an <b>acknowledgement ID</b>. Validation errors come back here as <code>400</code>/<code>500</code>.</li><li>When the network change completes, a notification is POSTed to your ResponseURL. It carries the same <code>acknowledgementID</code> and your <code>customReference</code>.</li></ol></div>
+      <div class="split" style="align-items:start;max-width:1100px;gap:24px;margin-top:20px">${cbox("1 · Synchronous acknowledgement", { JSON: hl(ACK()) })}${cbox("2 · Async result at your ResponseURL", { JSON: hl(asyncBase("thing activation-ready")) })}</div>
+      <div class="prose"><h2>Good practice</h2><ul><li>Persist the acknowledgement ID with your order — it's the only way to match the async result.</li><li>Use <code>customReference</code> for your own order or customer ID.</li><li>Response URLs must use http(s), can't be localhost and can't contain restricted characters (<code>4103</code>–<code>4105</code>).</li><li>Make your webhook idempotent and return <code>200</code> quickly. See <a href="#/reference/webhook">Notification endpoint</a>.</li><li>If the async result is an <code>error</code> notification, check <code>retriable</code> before retrying.</li></ul></div>`,
+    identifiers: () => `<h1>Identifiers</h1><p class="sub">Most endpoints address a Thing by <code>{idType}/{idValue}</code>.</p><div class="prose">${table({ head: ["idType", "Identifier", "Example"], rows: [["<code>iccids</code>", "SIM card identifier — recommended for eSIM", `<code>${EX.iccid}</code>`], ["<code>msisdns</code>", "Phone number", `<code>${EX.msisdn}</code>`], ["<code>imsis</code>", "Subscriber identity", `<code>${EX.imsi}</code>`], ["<code>eids</code>", "eUICC (embedded SIM) identifier", "<code>8904903200000100…</code>"]] })}
+      ${callout({ type: "info", text: "Notifications currently return the Thing as MSISDN in <code>idValue</code> for most event types. eSIM profile calls use ICCID." })}</div>`,
+    lifecycle: () => {
+      const eps = ENDPOINTS.filter((e) => e.states && !e.deprecated);
+      return `<h1>Lifecycle &amp; states</h1><p class="sub">Each eSIM has two lifecycles: the subscription on the network and the profile on the eSIM platform.</p>
+      <div class="prose"><h2>Subscription lifecycle (prepaid)</h2></div>${lcDiagram()}
+      <div class="prose">${table({ head: ["State", "What it means"], rows: [
+        ["<b>Assigned</b>", "Created with your account parameters and numbering (ICCID, IMSI). Ready to receive a bundle."],
+        ["<b>Ready</b>", "Bundle allocated; ready to use. Ready validity is 365 days — if not activated by then, it moves to Cooldown."],
+        ["<b>Active</b>", "Activated on first attach or via API. Can consume plans and take new bundles or top-ups. Lifetime 90 days (configurable per customer), then Cooldown. For throttled bundles, activation and the 90 days start with plan activation on first use."],
+        ["<b>Suspended</b>", "Suspended via API; can't consume data."],
+        ["<b>Cooldown</b>", "Validity expired or set via API. Can't be used, provisioned or consume services."],
+        ["<b>Terminated</b>", "All resources removed. Can't be reactivated."],
+      ] })}
+      <h2>eSIM profile lifecycle (RSP)</h2></div>
+      <div class="lc"><div class="s">Available<small>in your pool</small></div><div class="a"></div><div class="s hot">Released<small>installable</small></div><div class="a"></div><div class="s">Downloaded<small>on device</small></div><div class="a"></div><div class="s end">Installed<small>in use</small></div></div>
+      <div class="prose"><p>Profiles can also enter <b>Error</b> (recoverable) or <b>Unavailable</b> (fraud). See <a href="#/reference-page/rsp-states">eSIM RSP states</a>.</p>
+      <h2>Which calls work in which state</h2><p>Prepaid subscription states.</p></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:820px"><thead><tr><th>Endpoint</th>${ALL_STATES.map((s) => `<th style="text-align:center">${s}</th>`).join("")}</tr></thead><tbody>${eps.map((e) => `<tr><td><a href="#/reference/${e.id}">${methodBadge(e.method)} ${e.title}</a></td>${ALL_STATES.map((s) => `<td style="text-align:center;font-weight:800;color:${e.states.includes(s) ? "var(--red)" : "var(--line-2)"}">${e.states.includes(s) ? "✓" : "—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    },
+    "rate-limits": () => `<h1>Rate limits</h1><p class="sub">Limits protect the platform; exceeding them returns <code>429 Too many requests</code>.</p><div class="prose">${table({ head: ["Scope", "Limit"], rows: [["Per account (default)", "<b>2 requests / second</b>"], ["<a href='#/reference/query-bundle'>Query remaining bundle value</a>", "<b>1 request / minute</b> per bundle"], ["<a href='#/reference/country-networks'>Query countries and networks</a>", "<b>10 requests / 7 days</b>"], ["<a href='#/reference/set-thresholds'>Set thresholds</a>", "One request per Thing at a time"]] })}
+      ${callout({ type: "tip", text: "Throttle bulk inventory jobs below your per-second limit, and cache balances — they don't change faster than once a minute." })}</div>`,
+    errors: () => `<h1>Errors</h1><p class="sub">HTTP status plus a detailed error code in a consistent JSON structure.</p><div class="prose">
+      <p>Sync errors return an HTTP status that's appropriate but not specific; the <code>code</code> in the body tells you exactly what went wrong. Async failures arrive at your ResponseURL as an <code>error</code> notification with the same structure.</p></div>
+      <div style="max-width:760px">${cbox("error-details structure", { JSON: hl({ idType: "iccids", idValue: EX.iccid, notificationType: "error", acknowledgementID: EX.ack, customReference: EX.ref, requestTime: EX.t1, executionDate: EX.t2, retriable: "false", code: "4079", description: "Thing not in a valid lifecycle state for this request." }) })}</div>
+      <div class="prose"><h2>Error codes</h2><p>Default HTTP status for these is 400 unless shown.</p></div>
+      <table class="tbl" style="max-width:980px"><thead><tr><th>Code</th><th>HTTP</th><th>Meaning</th></tr></thead><tbody>${ERROR_CODES.map(([c, h, m]) => `<tr id="err-${c}"><td class="mono"><b>${c}</b></td><td class="mono">${h}</td><td>${m}</td></tr>`).join("")}</tbody></table>
+      <div class="prose"><h2>Warnings</h2>${table({ head: ["Code", "Description", "When"], rows: [["<code>3001</code>", "SIM is in Suspend state", "Changing the product while Suspended."], ["<code>3002</code>", "Product changed", "A bundle and roaming control change caused a product change."]] })}
+      <h2>HTTP status codes</h2></div><table class="tbl" style="max-width:520px"><tbody>${HTTP_CODES.map(([c, m]) => `<tr><td class="mono">${c}</td><td>${m}</td></tr>`).join("")}</tbody></table>`,
+    notifications: () => `<h1>Notifications</h1><p class="sub">System events pushed to the URL you register — in addition to the async result of each call.</p><div class="prose">
+      <p>Register one HTTPS endpoint with <a href="#/reference/set-urls">Set notification target URL</a>. <code>notificationType</code> identifies the event. Notifications follow the standard layout; some add event-specific fields.</p>
+      <h2>General</h2>${table({ head: ["Event", "notificationType", "Triggers when"], rows: NOTIFS.general.map(([a, b, c]) => [a, `<code>${b}</code>`, c]) })}
+      <h2>Prepaid</h2>${table({ head: ["Event", "notificationType", "Triggers when"], rows: NOTIFS.prepaid.map(([a, b, c]) => [a, `<code>${b}</code>`, c]) })}
+      <h2>eSIM consumer profile</h2>${table({ head: ["Event", "notificationType", "cause"], rows: NOTIFS.rsp.map(([a, b, c]) => [a, `<code>${b}</code>`, c]) })}
+      <h2>Payloads</h2></div><div class="split" style="align-items:start;gap:20px;max-width:1100px">${NOTIFS.samples.map(([t, b]) => cbox(t, { JSON: hl(b) })).join("")}</div>`,
+    "rsp-states": () => `<h1>eSIM RSP states</h1><p class="sub">States of the eSIM profile on the Remote SIM Provisioning platform, and the transition reasons you'll see.</p><div class="prose">${table({ head: ["RSP state", "Transition reason(s)", "Meaning"], rows: RSP_STATES.map(([a, b, c]) => [`<b>${a}</b>`, b, c]) })}
+      ${callout({ type: "info", text: "Recover a profile from Error with <a href='#/reference/release-error'>Release profile from error state</a>. Not possible after fraud." })}</div>`,
+    versioning: () => `<h1>Versioning &amp; changelog</h1><p class="sub">How the API evolves, and what changed recently.</p><div class="prose">
+      <h2>Backwards-compatible changes</h2><p>Changes are communicated directly to customers. Build your client to handle these additive changes gracefully:</p><ul><li>New resources (URLs or paths)</li><li>New optional request parameters</li><li>New JSON fields in responses</li><li>Changed property order</li><li>Changed length or format of error message strings</li></ul>
+      <h2>Changelog</h2>${CHANGELOG.map(([v, d, items]) => `<h3>${v} <span class="tag" style="vertical-align:middle;margin-left:6px">${d}</span></h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`).join("")}</div>`,
+    glossary: () => `<h1>Glossary</h1><p class="sub">Terms used across the API and guides.</p><div class="prose">${table({ head: ["Term", "Definition"], rows: GLOSSARY.map(([a, b]) => [`<b>${a}</b>`, b]) })}</div>`,
+  };
+  const fn = P[id] || P.introduction;
+  const out = docs(refSide("p:" + id), `<div class="crumbs"><a href="#/reference-page/introduction">API reference</a></div>${fn()}`);
+  if (id === "errors" && sub) setTimeout(() => { const r = document.getElementById("err-" + sub); if (r) { r.scrollIntoView({ block: "center" }); r.style.background = "#e6f6f4"; } }, 30);
+  return out;
+}
+
+/* ================= guides ================= */
+function stepCard(s, i) {
+  const ep = s.api && EPMAP[s.api];
+  const modeTags = s.mode ? s.mode.split(" + ").map((m) => `<span class="tag ${m === "SYNC" ? "sync" : "async"}">${m}</span>`).join("") : "";
+  return `<li><span class="num">${i + 1}</span><div class="fcard"><h4>${s.title}${modeTags}</h4>
+    ${ep ? `<a class="api" href="#/reference/${ep.id}">${methodBadge(ep.method)} ${ep.title} <code>${esc(ep.path)}</code></a>` : ""}
+    ${s.you || s.platform ? `<dl class="rows">${s.you ? `<dt>You</dt><dd>${s.you}</dd>` : ""}${s.platform ? `<dt>Platform</dt><dd>${s.platform}</dd>` : ""}</dl>` : ""}
+    ${s.result ? `<span class="res">${s.result}</span>` : ""}</div></li>`;
+}
+function guidePage(id) {
+  if (id === "quickstart") return quickstart();
+  const g = GMAP[id];
+  if (!g) return guidesIndex();
+  const cat = GUIDE_CATS.find((c) => c.id === g.cat);
+  const apis = [...new Set([].concat(g.steps || [], ...(g.variants || []).map((v) => v.steps)).map((s) => s.api).filter(Boolean))];
+  let b = `<div class="crumbs"><a href="#/guides">Guides</a>/<span>${cat.name}</span></div><h1>${g.title}</h1><p class="sub">${g.summary}</p>
+    <div class="g-meta"><span class="tag dark">${g.time} read</span><span class="tag">${apis.length} API${apis.length === 1 ? "" : "s"}</span><span class="tag">Prepaid · Travel eSIM</span></div>`;
+  let body = `<div class="prose">`;
+  if (g.intro) body += `<h2 id="overview">Overview</h2>` + g.intro.map((p) => `<p>${p}</p>`).join("");
+  if (g.prereq) body += `<div class="prereq"><b>Before you start</b><ul>${g.prereq.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
+  if (g.table && g.id !== "monitoring") body += table(g.table);
+  if (g.rules) body += `<h2 id="rules">Rules</h2><ul class="rules">${g.rules.map((r) => `<li>${r}</li>`).join("")}</ul>`;
+  body += `<h2 id="flow">Flow</h2></div>`;
+  if (g.variants) {
+    body += `<div class="variants" style="max-width:820px"><div class="vtabs">${g.variants.map((v, i) => `<button data-v="${i}" class="${i ? "" : "on"}">${v.name}${v.note ? `<small>${v.note}</small>` : ""}</button>`).join("")}</div>${g.variants.map((v, i) => `<ol class="flow" data-v="${i}" ${i ? "hidden" : ""}>${v.steps.map(stepCard).join("")}</ol>`).join("")}</div>`;
+  }
+  if (g.steps) body += `<ol class="flow" style="max-width:820px">${g.steps.map(stepCard).join("")}</ol>`;
+  body += `<div class="prose">`;
+  if (g.id === "monitoring") body += `<h2 id="events">What to watch</h2>` + table(g.table);
+  if (g.example) body += `<div class="example"><b class="t">${g.example.title}</b>${g.example.lines.map((l) => `<p>${l}</p>`).join("")}</div>`;
+  if (g.callouts) body += `<h2 id="notes">Notes</h2>` + g.callouts.map(callout).join("");
+  body += `</div>`;
+  const idx = GUIDES.indexOf(g), nx = GUIDES[idx + 1];
+  if (nx) body += `<div class="related" style="max-width:820px;margin-top:40px"><a href="#/guides/${nx.id}">Next: ${nx.title}<span>${nx.time} →</span></a></div>`;
+  const toc = `<nav class="toc"><b>APIs in this guide</b><div class="apis">${apis.map((a) => `<a href="#/reference/${a}">${methodBadge(EPMAP[a].method)}${EPMAP[a].title}</a>`).join("")}</div></nav>`;
+  return docs(guideSide(id), b + `<div class="g-grid" style="margin-top:8px"><div>${body}</div>${toc}</div>`);
+}
+function quickstart() {
+  const step = (n, t, d, ep, extra = "") => `<li><span class="num">${n}</span><div class="fcard"><h4>${t}</h4><p style="margin:8px 0 0;color:var(--ink-2)">${d}</p>${ep ? `<a class="api" href="#/reference/${ep}">${methodBadge(EPMAP[ep].method)} ${EPMAP[ep].title} <code>${esc(EPMAP[ep].path)}</code></a>` : ""}${extra}</div></li>`;
+  const mini = (e) => `<div style="margin-top:14px">${cbox("Request", snippets(EPMAP[e]), { lang: true })}</div>`;
+  return docs(guideSide("quickstart"), `<div class="crumbs"><a href="#/guides">Guides</a></div><h1>Quickstart</h1><p class="sub">From API token to a QR code in your customer's hands.</p>
+    <div class="g-meta"><span class="tag dark">15 min</span><span class="tag">5 APIs</span></div>
+    <div class="prose"><div class="prereq"><b>You'll need</b><ul><li>An API token from your TRVL account manager.</li><li>An HTTPS endpoint that can receive POST requests (your webhook).</li><li>eSIM stock and bundles enabled on your account.</li></ul></div></div>
+    <ol class="flow" style="max-width:880px">
+      ${step(1, "Register your webhook", "All async results and system events go to one HTTPS URL. A test notification is sent — answer it with 200.", "set-urls", mini("set-urls"))}
+      ${step(2, "Load your catalogue", "Fetch bundles and roaming controls, then map them to your retail plans.", "eligible-products", mini("eligible-products"))}
+      ${step(3, "Stock an eSIM", "Pull a profile from your pool. Store the ICCID and activation code from the RSP:Allocated notification.", "get-esim-profile")}
+      ${step(4, "Apply the bundle when the customer pays", "Send the bundle ID and (optionally) a roaming control. The subscription becomes Ready.", "activation-ready", mini("activation-ready"))}
+      ${step(5, "Deliver the QR code", "Fetch the PNG and show or email it. The eSIM activates on first use in the zone.", "qr-code")}
+    </ol>
+    <div class="prose" style="margin-top:20px">${callout({ type: "tip", text: "Next, add <a href='#/guides/balance'>balance checks</a>, <a href='#/guides/top-up'>top-ups</a> and <a href='#/guides/monitoring'>status monitoring</a>." })}</div>`);
+}
+function guidesIndex() {
+  return docs(guideSide(""), `<h1>Use-case guides</h1><p class="sub">Each guide combines the APIs into a complete, tested flow — with the order of calls, what's sync and async, and the state you end up in.</p>
+    ${GUIDE_CATS.map((c) => `<div id="${c.id}" style="margin-top:44px"><div class="sec-h" style="margin-bottom:18px"><div><h2 style="font-size:26px;font-weight:700">${c.name}</h2><p style="margin-top:4px">${c.desc}</p></div></div>
+      <div class="cards">${GUIDES.filter((g) => g.cat === c.id).map((g) => `<a class="card" href="#/guides/${g.id}"><span class="k">${g.time}</span><h3>${g.title}</h3><p>${g.summary}</p><span class="more">Read guide</span></a>`).join("")}</div></div>`).join("")}`);
+}
+
+/* ================= search ================= */
+const IDX = [].concat(
+  GUIDES.map((g) => ({ k: "Guide", t: g.title, s: g.summary, h: "#/guides/" + g.id })),
+  [{ k: "Guide", t: "Quickstart", s: "From token to QR code", h: "#/guides/quickstart" }],
+  ENDPOINTS.map((e) => ({ k: "Endpoint", t: e.title, s: e.method + " " + e.path + " " + e.summary, h: "#/reference/" + e.id, m: e.method })),
+  REF_PAGES.map(([id, n]) => ({ k: "Reference", t: n, s: "", h: "#/reference-page/" + id })),
+  ERROR_CODES.map(([c, , m]) => ({ k: "Error", t: c + " · " + m, s: "", h: "#/reference-page/errors/" + c })),
+  NOTIFS.general.concat(NOTIFS.prepaid, NOTIFS.rsp).map(([a, b]) => ({ k: "Notification", t: a, s: b, h: "#/reference-page/notifications" }))
+);
+let sxSel = 0, sxRes = [];
+function openSearch() { $("#sx").classList.add("on"); const i = $("#sx input"); i.value = ""; runSearch(""); setTimeout(() => i.focus(), 10); }
+function closeSearch() { $("#sx").classList.remove("on"); }
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  sxRes = (q ? IDX.filter((x) => words.every((w) => (x.t + " " + x.s + " " + x.k).toLowerCase().includes(w))) : IDX.filter((x) => x.k === "Guide").slice(0, 8)).slice(0, 30);
+  sxSel = 0;
+  $("#sx .sx-res").innerHTML = sxRes.length ? (q ? "" : `<div class="k">Popular guides</div>`) + sxRes.map((x, i) => `<a href="${x.h}" class="${i ? "" : "sel"}">${x.m ? methodBadge(x.m) : ""}<span>${esc(x.t)}</span><small>${x.k}</small></a>`).join("") : `<div class="empty">No results for “${esc(q)}”</div>`;
+}
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+  else if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+  if (!$("#sx").classList.contains("on")) return;
+  const links = [...document.querySelectorAll("#sx .sx-res a")];
+  if (e.key === "Escape") closeSearch();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sxSel = Math.max(0, Math.min(links.length - 1, sxSel + (e.key === "ArrowDown" ? 1 : -1))); links.forEach((l, i) => l.classList.toggle("sel", i === sxSel)); links[sxSel]?.scrollIntoView({ block: "nearest" }); }
+  if (e.key === "Enter" && links[sxSel]) { location.hash = links[sxSel].getAttribute("href"); closeSearch(); }
+});
+
+/* ================= router ================= */
+function route() {
+  const raw = location.hash.replace(/^#/, "") || "/";
+  const [path, anchor] = raw.split("#");
+  const parts = path.split("/").filter(Boolean);
+  let html, nav = "home";
+  if (!parts.length) html = home();
+  else if (parts[0] === "guides") { nav = "guides"; html = parts[1] ? guidePage(parts[1]) : guidesIndex(); }
+  else if (parts[0] === "reference" && parts[1] && EPMAP[parts[1]]) { nav = "reference"; html = endpointPage(EPMAP[parts[1]]); }
+  else if (parts[0] === "reference-page" || parts[0] === "reference") { nav = ["errors", "notifications"].includes(parts[1]) ? parts[1] : "reference"; html = refPage(parts[1] || "introduction", parts[2]); }
+  else html = home();
+  $("#app").innerHTML = html;
+  document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
+  closeSearch(); document.body.classList.remove("side-open");
+  const t = (document.querySelector(".page h1") || {}).textContent;
+  document.title = (t ? t + " · " : "") + "TRVL Developers";
+  if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+  else if (!(parts[0] === "reference-page" && parts[2])) window.scrollTo(0, 0);
+  const on = document.querySelector(".side a.on"); if (on) on.scrollIntoView({ block: "nearest" });
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("DOMContentLoaded", () => {
+  $("#sx").addEventListener("click", (e) => { if (e.target.id === "sx") closeSearch(); });
+  $("#sx input").addEventListener("input", (e) => runSearch(e.target.value));
+  route();
+});
+
+</script>
+</body>
+</html>
